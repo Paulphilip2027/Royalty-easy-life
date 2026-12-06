@@ -1,0 +1,18 @@
+{
+  "name": "Royalty Easy Life",
+  "short_name": "Royalty Life",
+  "description": "Everyday digital services by Royalty Tech Limited.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7f4",
+  "theme_color": "#073b2d",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

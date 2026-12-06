@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#073b2d">
+  <meta name="description" content="Royalty Easy Life — everyday digital services, wallet and airtime-to-cash.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Royalty Easy Life</title>
+</head>
+<body>
+  <div class="splash" id="splash">
+    <div class="brand-mark">R</div>
+    <div class="brand-name">ROYALTY EASY LIFE</div>
+    <div class="powered">Powered by <strong>ROYALTY TECH LIMITED</strong></div>
+  </div>
+
+  <main class="app-shell" id="app" hidden>
+    <header class="topbar">
+      <div class="brand-lockup"><span class="mini-mark">R</span><span>Royalty Easy Life</span></div>
+      <button class="icon-button" id="account-button" aria-label="Account">●</button>
+    </header>
+
+    <section class="welcome">
+      <p class="eyebrow">YOUR DIGITAL SERVICES HUB</p>
+      <h1 id="welcome-title">Welcome to Royalty Easy Life</h1>
+      <p>Simple, secure access to everyday services.</p>
+    </section>
+
+    <section class="auth-card" id="auth-card">
+      <div class="tabs">
+        <button class="tab active" data-mode="login">Sign in</button>
+        <button class="tab" data-mode="signup">Create account</button>
+      </div>
+      <form id="auth-form">
+        <label>Email address<input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+        <label>Password<input id="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></label>
+        <button class="primary-button" id="auth-submit" type="submit">Sign in</button>
+        <button class="text-button" id="reset-password" type="button">Forgot password?</button>
+        <p class="form-message" id="auth-message" role="status"></p>
+      </form>
+    </section>
+
+    <div id="customer-area" hidden>
+      <section class="wallet-card">
+        <div><span class="eyebrow light">WALLET</span><h2>₦ — — —</h2><p>Balance will appear after wallet API connection.</p></div>
+        <span class="wallet-symbol">₦</span>
+      </section>
+      <div class="section-heading"><div><p class="eyebrow">EXPLORE</p><h2>Our services</h2></div></div>
+      <section class="service-grid" id="service-grid">
+        <button class="service-tile" data-service="Airtime"><span>▤</span><b>Airtime</b><small>Coming online after provider verification</small></button>
+        <button class="service-tile" data-service="Data"><span>◉</span><b>Data</b><small>Coming online after provider verification</small></button>
+        <button class="service-tile" data-service="TV"><span>▣</span><b>TV Subscription</b><small>Coming online after provider verification</small></button>
+        <button class="service-tile" data-service="Electricity"><span>ϟ</span><b>Electricity</b><small>Coming online after provider verification</small></button>
+        <button class="service-tile" data-service="Voice Bundles"><span>◖</span><b>Call Credit</b><small>Customer-funded bundles only</small></button>
+        <button class="service-tile" data-service="Airtime-to-Cash"><span>⇄</span><b>Airtime-to-Cash</b><small>Settlement verification required</small></button>
+      </section>
+      <section class="notice"><strong>Account security</strong><p>Payments and service purchases remain disabled until provider pricing, purchase processing and settlement checks are verified.</p></section>
+      <div class="account-row"><span id="signed-in-email"></span><button class="outline-button" id="sign-out">Sign out</button></div>
+    </div>
+    <footer>© <span id="year"></span> Royalty Tech Limited. All rights reserved.</footer>
+  </main>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
