@@ -167,10 +167,17 @@
     if (providerButton && !providerButton.dataset.bound) { providerButton.addEventListener("click", checkProviderStatus); providerButton.dataset.bound = "true"; }
     const { data, error } = await client.functions.invoke("admin-overview", { body: { limit: 8 } });
     if (error || !data?.success) {
-      panel.hidden = true;
+      panel.hidden = false;
+      if (providerButton) providerButton.hidden = true;
+      const reason = data?.error || error?.message || "The administrator service did not return a valid response.";
+      $("admin-status").textContent = "Administrator dashboard could not load: " + reason + " · Please refresh and try again.";
+      $("admin-metrics").replaceChildren();
+      $("admin-orders").replaceChildren(Object.assign(document.createElement("p"), { className: "empty-state", textContent: "Administrator data is unavailable until the dashboard connection is restored." }));
+      $("admin-transactions").replaceChildren(Object.assign(document.createElement("p"), { className: "empty-state", textContent: "Administrator data is unavailable until the dashboard connection is restored." }));
       return;
     }
     panel.hidden = false;
+    if (providerButton) providerButton.hidden = false;
     $("admin-status").textContent = "Authorised administrator · Updated " + new Date(data.generated_at).toLocaleString("en-NG");
     const summary = data.summary || {};
     const metrics = [
