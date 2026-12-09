@@ -25,6 +25,7 @@
     $("signed-in-email").textContent = session?.user?.email || "";
     $("welcome-title").textContent = session ? "Your account is ready" : "Welcome to Royalty Easy Life";
     if (!session) {
+      showPage("home");
       $("wallet-balance").textContent = "₦0.00";
       $("wallet-status").textContent = "Sign in to view your wallet.";
       $("transaction-list").replaceChildren(Object.assign(document.createElement("p"), { className: "empty-state", textContent: "Sign in to view your transactions." }));
@@ -202,7 +203,7 @@
       if (error) toast("Sign out failed. Please try again."); else toast("You have signed out.");
     });
     $("account-button").addEventListener("click", () => {
-      if (customerArea.hidden) $("email").focus(); else toast("Your account is signed in.");
+      if (customerArea.hidden) $("email").focus(); else showPage("account");
     });
     document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
     const sheet = $("service-sheet"), backdrop = $("sheet-backdrop");
@@ -214,23 +215,28 @@
         "TV Subscription":"TV provider selection, smart-card verification and package payment will be enabled after the provider workflow is tested.",
         "Electricity":"Choose your distribution company, verify your meter and pay securely once the electricity provider connection is approved.",
         "Call Credit":"Customer-funded voice bundles are part of the current service plan. Internet voice calling (VoIP) is reserved for a future version.",
-        "Airtime-to-Cash":"Submit an eligible airtime conversion request. Wallet credit will only happen after the matching cash settlement is independently confirmed."
+        "Airtime-to-Cash":"Choose your supported mobile network and submit an eligible airtime conversion request. Wallet credit will happen only after matching cash settlement is independently confirmed.",
+        "Education PIN":"Education PIN is planned for a future release. It is not available for purchase yet."
       };
       $("service-sheet-title").textContent = name;
       $("service-sheet-copy").textContent = descriptions[name] || "This service is being prepared for a secure launch.";
-      $("sheet-orb").textContent = ({Airtime:"₦",Data:"◈","TV Subscription":"▣",Electricity:"ϟ","Call Credit":"◖","Airtime-to-Cash":"⇄"})[name] || "✦";
+      $("sheet-orb").textContent = ({Airtime:"SIM",Data:"4G","TV Subscription":"TV",Electricity:"ϟ","Call Credit":"CALL","Airtime-to-Cash":"⇄","Education PIN":"PIN"})[name] || "✦";
       sheet.hidden = false; backdrop.hidden = false;
     }
     document.querySelectorAll(".service-tile").forEach(b => b.addEventListener("click", () => openServiceSheet(b.dataset.service)));
     $("service-sheet-close")?.addEventListener("click", closeServiceSheet);
     $("service-sheet-ok")?.addEventListener("click", closeServiceSheet);
     backdrop?.addEventListener("click", closeServiceSheet);
+    function showPage(target) {
+      const valid = ["home", "history", "account"].includes(target) ? target : "home";
+      document.querySelectorAll(".app-page").forEach(page => { const active = page.dataset.page === valid; page.hidden = !active; page.classList.toggle("active", active); });
+      document.querySelectorAll(".nav-item").forEach(item => item.classList.toggle("active", item.dataset.target === valid));
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
     document.querySelectorAll(".nav-item").forEach(button => button.addEventListener("click", () => {
       document.querySelectorAll(".nav-item").forEach(item => item.classList.toggle("active", item === button));
       const target = button.dataset.target;
-      if (target === "home") window.scrollTo({ top: 0, behavior: "smooth" });
-      if (target === "history") $("history-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
-      if (target === "account") $("account-section")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      showPage(target);
     }));
   }
   if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
