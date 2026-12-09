@@ -28,11 +28,7 @@
       <div class="brand-lockup"><img class="mini-mark" src="./icon.svg" alt=""><span>Royalty Easy Life</span></div>
       <button class="icon-button" id="account-button" aria-label="Account">●</button>
     </header>
-    <section class="welcome">
-      <p class="eyebrow">YOUR DIGITAL SERVICES HUB</p>
-      <h1 id="welcome-title">Welcome to Royalty Easy Life</h1>
-      <p>Simple, secure access to everyday services.</p>
-    </section>
+ion>
     <section class="auth-card" id="auth-card">
       <div class="tabs">
         <button class="tab active" data-mode="login" type="button">Sign in</button>
@@ -47,24 +43,33 @@
       </form>
     </section>
     <div id="customer-area" hidden>
-      <section class="wallet-card">
-        <div><span class="eyebrow light">AVAILABLE WALLET BALANCE</span><h2 id="wallet-balance">₦0.00</h2><p id="wallet-status">Loading your secure wallet…</p></div>
-        <span class="wallet-symbol">₦</span>
-      </section>
-      <section class="history-card" id="history-section">
-        <div class="history-heading"><div><p class="eyebrow">YOUR ACCOUNT</p><h2>Recent transactions</h2></div><span class="history-note">Latest 10</span></div>
-        <div id="transaction-list" class="transaction-list"><p class="empty-state">Loading your transactions…</p></div>
-      </section>
+      <section class="app-page active" id="home-page" data-page="home">
+    <section class="welcome">
+      <p class="eyebrow">YOUR DIGITAL SERVICES HUB</p>
+      <h1 id="welcome-title">Welcome to Royalty Easy Life</h1>
+      <p>Simple, secure access to everyday services.</p>
+    </sect
       <div class="section-heading"><div><p class="eyebrow">EXPLORE</p><h2>Our services</h2></div></div>
       <section class="service-grid" id="service-grid">
-        <button class="service-tile" data-service="Airtime" type="button"><span class="service-art art-airtime">₦</span><b>Airtime</b><small>Mobile top-up</small></button>
-        <button class="service-tile" data-service="Data" type="button"><span class="service-art art-data">◈</span><b>Data</b><small>Internet bundles</small></button>
-        <button class="service-tile" data-service="TV Subscription" type="button"><span class="service-art art-tv">▣</span><b>TV Subscription</b><small>Pay your TV package</small></button>
-        <button class="service-tile" data-service="Electricity" type="button"><span class="service-art art-power">ϟ</span><b>Electricity</b><small>Utility bill payments</small></button>
-        <button class="service-tile" data-service="Call Credit" type="button"><span class="service-art art-call">◖</span><b>Call Credit</b><small>Customer-funded bundles</small></button>
-        <button class="service-tile" data-service="Airtime-to-Cash" type="button"><span class="service-art art-cash">⇄</span><b>Airtime-to-Cash</b><small>Convert eligible airtime</small></button>
+        <button class="service-tile" data-service="Airtime" type="button"><span class="service-art network-art"><span class="network-marks"><i class="mtn">MTN</i><i class="airtel">airtel</i><i class="glo">Glo</i><i class="nine">9mobile</i></span></span><b>Airtime</b><small>Top up any mobile network</small></button>
+        <button class="service-tile" data-service="Data" type="button"><span class="service-art network-art"><span class="network-marks"><i class="mtn">MTN</i><i class="airtel">airtel</i><i class="glo">Glo</i><i class="nine">9mobile</i></span></span><b>Data</b><small>Mobile internet bundles</small></button>
+        <button class="service-tile" data-service="TV Subscription" type="button"><span class="service-art provider-art"><span class="provider-marks"><i>DStv</i><i>GOtv</i><i>StarTimes</i></span></span><b>TV Subscription</b><small>Pay your TV package</small></button>
+        <button class="service-tile" data-service="Electricity" type="button"><span class="service-art provider-art"><span class="utility-symbol">ϟ</span></span><b>Electricity</b><small>Electricity bill payment</small></button>
+        <button class="service-tile" data-service="Call Credit" type="button"><span class="service-art network-art"><span class="network-marks"><i class="mtn">MTN</i><i class="airtel">airtel</i><i class="glo">Glo</i><i class="nine">9mobile</i></span></span><b>Call Credit</b><small>Customer-funded voice bundles</small></button>
+        <button class="service-tile" data-service="Airtime-to-Cash" type="button"><span class="service-art swap-art"><span class="network-marks"><i class="mtn">MTN</i><i class="airtel">airtel</i><i class="glo">Glo</i><i class="nine">9mobile</i></span><strong>⇄</strong></span><b>Airtime-to-Cash</b><small>Convert eligible network airtime</small></button>
+        <button class="service-tile planned-tile" data-service="Education PIN" type="button"><span class="service-art provider-art"><span class="utility-symbol">▤</span></span><b>Education PIN</b><small>Planned for a future release</small><em class="planned-label">PLANNED</em></button>
       </section>
-      <section class="notice"><strong>Secure service access</strong><p>Some services are being prepared for launch. A service will only accept payment when its provider connection, pricing and transaction checks have been verified.</p></section>
+      <section class="notice"><strong>Secure service access</strong><p>Services will accept payments only after provider connections, pricing and transaction checks are verified.</p></section>
+      </section>
+      <section class="app-page" id="history-page" data-page="history" hidden>
+        <div class="page-heading"><p class="eyebrow">YOUR ACTIVITY</p><h1>Transaction History</h1><p>View your wallet and service transactions.</p></div>
+        <section class="history-card" id="history-section"><div class="history-heading"><div><p class="eyebrow">TRANSACTIONS</p><h2>All transactions</h2></div></div><div id="transaction-list" class="transaction-list"><p class="empty-state">Loading your transactions…</p></div></section>
+      </section>
+      <section class="app-page" id="account-page" data-page="account" hidden>
+        <div class="page-heading"><p class="eyebrow">YOUR ACCOUNT</p><h1>Wallet</h1><p>Your secure Royalty Easy Life wallet.</p></div>
+        <section class="wallet-card"><div><span class="eyebrow light">AVAILABLE WALLET BALANCE</span><h2 id="wallet-balance">₦0.00</h2><p id="wallet-status">Loading your secure wallet…</p></div><span class="wallet-symbol">₦</span></section>
+        <div class="account-row" id="account-section"><span id="signed-in-email"></span><button class="outline-button" id="sign-out" type="button">Sign out</button></div>
+      </section>
       <section class="admin-card" id="admin-panel" hidden>
         <div class="history-heading"><div><p class="eyebrow">RESTRICTED ACCESS</p><h2>Administrator overview</h2></div><span class="history-note">Private</span></div>
         <p class="admin-status" id="admin-status">Checking administrator access…</p>
