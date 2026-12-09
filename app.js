@@ -77,7 +77,51 @@
       $("transaction-list").firstChild.textContent = "Transaction history is temporarily unavailable.";
     } else renderTransactions(txResult.data);
   }
-  async function init() {
+
+  async function loadAdminDashboard() {
+    const panel = $("admin-panel");
+    if (!panel || !client) return;
+    const { data, error } = await client.functions.invoke("admin-overview", { body: { limit: 8 } });
+    if (error || !data?.success) {
+      panel.hidden = true;
+      return;
+    }
+    panel.hidden = false;
+    $("admin-status").textContent = "Authorised administrator · Updated " + new Date(data.generated_at).toLocaleString("en-NG");
+    const summary = data.summary || {};
+    const metrics = [
+      ["Customers", summary.customers], ["Wallets", summary.wallets],
+      ["Service orders", summary.service_orders], ["Pending orders", summary.pending_service_orders],
+      ["Transactions", summary.financial_transactions], ["Pending transactions", summary.pending_financial_transactions],
+      ["Airtime-to-Cash review", summary.airtime_to_cash_needs_review],
+      ["Active products", String(summary.active_products ?? 0) + " / " + String(summary.catalogue_products ?? 0)]
+    ];
+    $("admin-metrics").replaceChildren(...metrics.map(([label, value]) => {
+      const card = document.createElement("div"); card.className = "admin-metric";
+      const name = document.createElement("small"); name.textContent = label;
+      const count = document.createElement("strong"); count.textContent = String(value ?? 0);
+      card.append(name, count); return card;
+    }));
+    function renderRows(targetId, rows, fields) {
+      const target = $(targetId); target.replaceChildren();
+      if (!rows?.length) {
+        target.append(Object.assign(document.createElement("p"), { className: "empty-state", textContent: "No records yet." }));
+        return;
+      }
+      rows.forEach(row => {
+        const item = document.createElement("div"); item.className = "admin-row";
+        const main = document.createElement("strong"); main.textContent = fields(row);
+        const meta = document.createElement("small");
+        meta.textContent = [row.status, row.created_at ? new Date(row.created_at).toLocaleString("en-NG") : ""].filter(Boolean).join(" · ");
+        item.append(main, meta); target.append(item);
+      });
+    }
+    renderRows("admin-orders", data.recent_service_orders, row =>
+      [row.order_reference, row.service_type, row.network, money(row.customer_price_kobo)].filter(Boolean).join(" · "));
+    renderRows("admin-transactions", data.recent_transactions, row =>
+      [row.reference, row.transaction_type, money(row.amount_kobo, row.currency || "NGN")].filter(Boolean).join(" · "));
+  }
+\n  async function init() {
     $("year").textContent = new Date().getFullYear();
     const cfg = window.ROYALTY_CONFIG || {};
     if (!window.supabase || !cfg.supabaseUrl || !cfg.supabasePublishableKey) {
@@ -90,10 +134,10 @@
     const { data, error } = await client.auth.getSession();
     if (error) showMessage("Could not restore your session. Please sign in again.");
     renderSession(data?.session || null);
-    if (data?.session) loadDashboard(data.session);
+    if (data?.session) { loadDashboard(data.session); loadAdminDashboard(); }
     client.auth.onAuthStateChange((_event, session) => {
       renderSession(session);
-      Promise.resolve().then(() => session ? loadDashboard(session) : undefined);
+      Promise.resolve().then(() => { if (session) { loadDashboard(session); loadAdminDashboard(); } else { const panel = $("admin-panel"); if (panel) panel.hidden = true; } });
     });
     $("auth-form").addEventListener("submit", async (event) => {
       event.preventDefault(); showMessage("");
