@@ -278,6 +278,37 @@
       });
       return card;
     }));
+    const customerRows = data.recent_customers || [];
+    const customerCount = $("customer-record-count");
+    if (customerCount) customerCount.textContent = customerRows.length + " shown";
+    const customerList = $("admin-customers");
+    if (customerList) {
+      customerList.replaceChildren();
+      if (!customerRows.length) {
+        customerList.append(Object.assign(document.createElement("p"), { className: "empty-state", textContent: "No registered customer profiles have been created yet." }));
+      } else customerRows.forEach((customer, index) => {
+        const card = document.createElement("article"); card.className = "customer-record";
+        const top = document.createElement("div"); top.className = "customer-record-top";
+        const identity = document.createElement("div");
+        const name = document.createElement("strong"); name.textContent = customer.full_name || ("Customer " + (index + 1));
+        const email = document.createElement("small"); email.textContent = customer.email || "Email not available";
+        identity.append(name, email);
+        const status = document.createElement("span"); status.className = "customer-status"; status.textContent = customer.account_status || "active";
+        top.append(identity, status);
+        const walletLine = document.createElement("p"); walletLine.className = "customer-wallet-line";
+        const wallets = customer.wallets || [];
+        walletLine.textContent = wallets.length ? wallets.map(wallet => wallet.currency + " " + money(wallet.balance_kobo, wallet.currency || "NGN") + " · " + wallet.status).join(" | ") : "No wallet account linked";
+        const meta = document.createElement("small");
+        meta.textContent = [
+          customer.phone || "Phone not provided",
+          customer.created_at ? "Joined " + new Date(customer.created_at).toLocaleDateString("en-NG") : "",
+          (customer.transaction_count || 0) + " transactions",
+          (customer.successful_transactions || 0) + " successful",
+          (customer.failed_transactions || 0) + " failed"
+        ].filter(Boolean).join(" · ");
+        card.append(top, walletLine, meta); customerList.append(card);
+      });
+    }
     function renderRows(targetId, rows, fields) {
       const target = $(targetId); target.replaceChildren();
       if (!rows?.length) {
