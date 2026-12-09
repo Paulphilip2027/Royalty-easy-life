@@ -161,6 +161,19 @@
   }
 
     $("admin-detail-close")?.addEventListener("click", () => { $("admin-detail-panel").hidden = true; });
+    $("admin-return-services")?.addEventListener("click", () => {
+      $("admin-panel").hidden = true;
+      customerArea.classList.remove("admin-mode");
+      const nav = $("bottom-nav"); if (nav) nav.hidden = false;
+      showPage("home");
+    });
+    $("admin-open-control")?.addEventListener("click", () => {
+      $("admin-panel").hidden = false;
+      customerArea.classList.add("admin-mode");
+      document.querySelectorAll(".app-page").forEach(page => { page.hidden = true; });
+      const nav = $("bottom-nav"); if (nav) nav.hidden = true;
+      window.scrollTo({ top: 0, behavior: "auto" });
+    });
   async function loadAdminDashboard() {
     const panel = $("admin-panel");
     if (!panel || !client) return;
@@ -180,6 +193,7 @@
       const statusCode = error?.context?.status;
       if (statusCode === 401 || statusCode === 403 || data?.code === "NOT_ADMIN") {
         panel.hidden = true;
+        const adminShortcut = $("admin-open-control"); if (adminShortcut) adminShortcut.hidden = true;
         customerArea.classList.remove("admin-mode");
         const nav = $("bottom-nav"); if (nav) nav.hidden = false;
         return;
@@ -197,6 +211,7 @@
       $("admin-transactions").replaceChildren(Object.assign(document.createElement("p"), { className: "empty-state", textContent: "Administrator data is unavailable until the dashboard connection is restored." }));
       return;
     }
+    const adminShortcut = $("admin-open-control"); if (adminShortcut) adminShortcut.hidden = false;
     customerArea.classList.add("admin-mode");
     document.querySelectorAll(".app-page").forEach(page => { page.hidden = true; });
     const nav = $("bottom-nav"); if (nav) nav.hidden = true;
