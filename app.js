@@ -198,7 +198,7 @@
       adminSignOut.dataset.bound = "true";
     }
     if (providerButton && !providerButton.dataset.bound) { providerButton.addEventListener("click", checkProviderStatus); providerButton.dataset.bound = "true"; }
-    const { data, error } = await client.functions.invoke("admin-overview", { body: { limit: 8 } });
+    const { data, error } = await client.functions.invoke("admin-overview", { body: { limit: 25 } });
     if (error || !data?.success) {
       const statusCode = error?.context?.status;
       if (statusCode === 401 || statusCode === 403 || data?.code === "NOT_ADMIN") {
