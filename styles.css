@@ -107,3 +107,14 @@ html{scroll-behavior:smooth;scroll-padding-top:86px}body{background:radial-gradi
 #customer-area.admin-mode > .app-page,
 #customer-area.admin-mode > .bottom-nav { display: none !important; }
 #customer-area.admin-mode > .admin-workspace:not([hidden]) { display: block !important; }
+
+
+/* Interactive administrator metric cards and in-page detail view */
+.admin-metric-button{width:100%;border:1px solid #d7b45b55;text-align:left;color:inherit;cursor:pointer;font:inherit;transition:transform .15s,border-color .15s,background .15s}
+.admin-metric-button:active{transform:scale(.98)}
+.admin-metric-button:focus-visible{outline:2px solid #ffe69b;outline-offset:3px}
+.admin-metric-hint{font-size:10px;color:#e8c66b;margin-top:3px}
+.admin-detail-panel{margin:16px 0;padding:15px;border:1px solid #e8c66b88;border-radius:16px;background:#071b13;scroll-margin-top:16px}
+.admin-detail-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.admin-detail-heading h3{margin:0;color:#ffedb1;font-size:16px}
+.admin-detail-panel[hidden]{display:none!important}
