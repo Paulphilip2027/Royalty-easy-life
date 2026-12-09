@@ -42,8 +42,12 @@
     </section>
     <div id="customer-area" hidden>
       <section class="wallet-card">
-        <div><span class="eyebrow light">WALLET</span><h2>₦ — — —</h2><p>Balance will appear after wallet API connection.</p></div>
+        <div><span class="eyebrow light">AVAILABLE WALLET BALANCE</span><h2 id="wallet-balance">₦0.00</h2><p id="wallet-status">Loading your secure wallet…</p></div>
         <span class="wallet-symbol">₦</span>
+      </section>
+      <section class="history-card">
+        <div class="history-heading"><div><p class="eyebrow">YOUR ACCOUNT</p><h2>Recent transactions</h2></div><span class="history-note">Latest 10</span></div>
+        <div id="transaction-list" class="transaction-list"><p class="empty-state">Loading your transactions…</p></div>
       </section>
       <div class="section-heading"><div><p class="eyebrow">EXPLORE</p><h2>Our services</h2></div></div>
       <section class="service-grid" id="service-grid">
