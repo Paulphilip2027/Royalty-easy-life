@@ -78,9 +78,35 @@
     } else renderTransactions(txResult.data);
   }
 
-  async function loadAdminDashboard() {
+
+  async function checkProviderStatus() {
+    const button = $("vtugate-check");
+    const resultNode = $("vtugate-check-result");
+    if (!button || !resultNode || !client) return;
+    button.disabled = true;
+    button.textContent = "Checking…";
+    resultNode.textContent = "Contacting VTUGATE securely…";
+    try {
+      const { data, error } = await client.functions.invoke("vtugate-test", { body: {} });
+      if (error || !data?.success) throw new Error(data?.error || error?.message || "Connection check failed.");
+      const account = data.account || {};
+      resultNode.textContent = [
+        "Connected",
+        account.account_status ? "Account: " + account.account_status : "",
+        account.kyc_status ? "KYC: " + account.kyc_status : "",
+        typeof account.wallet_balance === "number" ? "Provider wallet: " + money(account.wallet_balance * 100) : "",
+        data.checked_at ? "Checked " + new Date(data.checked_at).toLocaleString("en-NG") : ""
+      ].filter(Boolean).join(" · ");
+    } catch (error) {
+      resultNode.textContent = error?.message || "Unable to verify VTUGATE connection.";
+    } finally {
+      button.disabled = false;
+      button.textContent = "Check VTUGATE connection";
+    }
+  }
+\n  async function loadAdminDashboard() {
     const panel = $("admin-panel");
-    if (!panel || !client) return;
+    if (!panel || !client) return;\n    const providerButton = $("vtugate-check");\n    if (providerButton && !providerButton.dataset.bound) { providerButton.addEventListener("click", checkProviderStatus); providerButton.dataset.bound = "true"; }
     const { data, error } = await client.functions.invoke("admin-overview", { body: { limit: 8 } });
     if (error || !data?.success) {
       panel.hidden = true;
