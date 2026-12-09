@@ -71,6 +71,7 @@
     // The former standalone account-row email element was removed when the Account Centre was introduced.
     $("account-profile-email").textContent = session?.user?.email || "Your account";
     $("profile-email-input").value = session?.user?.email || "";
+    $("profile-full-name-input").value = session?.user?.user_metadata?.full_name || "";
     $("account-profile-created").textContent = session?.user?.created_at ? "Member since " + new Date(session.user.created_at).toLocaleDateString("en-NG", { year: "numeric", month: "long" }) : "Royalty Easy Life customer";
     $("welcome-title").textContent = session ? "Your account is ready" : "Welcome to Royalty Easy Life";
     if (!session) {
@@ -107,13 +108,17 @@
   async function loadDashboard(session) {
     if (!session?.user?.id || !client) return;
     $("wallet-status").textContent = "Refreshing securely…";
-    const [walletResult, txResult] = await Promise.all([
+    const [walletResult, txResult, profileResult] = await Promise.all([
       client.rpc("get_my_wallet_balance"),
       client.from("financial_transactions")
         .select("id,reference,transaction_type,amount_kobo,currency,status,description,created_at")
         .eq("user_id", session.user.id)
-        .order("created_at", { ascending: false }).limit(10)
+        .order("created_at", { ascending: false }).limit(10),
+      client.from("profiles").select("full_name").eq("id", session.user.id).maybeSingle()
     ]);
+    if (!profileResult.error && profileResult.data?.full_name) {
+      $("profile-full-name-input").value = profileResult.data.full_name;
+    }
     if (walletResult.error) {
       $("wallet-balance").textContent = "Unavailable";
       $("wallet-status").textContent = "Wallet temporarily unavailable. Please try again.";
