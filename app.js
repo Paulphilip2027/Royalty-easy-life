@@ -9,6 +9,17 @@
     window.setTimeout(() => node.classList.remove("show"), 2800);
   }
   function showMessage(text) { message.textContent = text || ""; }
+  function showPage(target) {
+    const valid = ["home", "history", "account"].includes(target) ? target : "home";
+    document.querySelectorAll(".app-page").forEach(page => {
+      const active = page.dataset.page === valid;
+      page.hidden = !active;
+      page.classList.toggle("active", active);
+    });
+    document.querySelectorAll(".nav-item").forEach(item => item.classList.toggle("active", item.dataset.target === valid));
+    window.scrollTo({ top: 0, behavior: "auto" });
+  }
+
   function money(kobo, currency = "NGN") {
     return new Intl.NumberFormat("en-NG", { style: "currency", currency }).format(Number(kobo || 0) / 100);
   }
@@ -228,12 +239,6 @@
     $("service-sheet-close")?.addEventListener("click", closeServiceSheet);
     $("service-sheet-ok")?.addEventListener("click", closeServiceSheet);
     backdrop?.addEventListener("click", closeServiceSheet);
-    function showPage(target) {
-      const valid = ["home", "history", "account"].includes(target) ? target : "home";
-      document.querySelectorAll(".app-page").forEach(page => { const active = page.dataset.page === valid; page.hidden = !active; page.classList.toggle("active", active); });
-      document.querySelectorAll(".nav-item").forEach(item => item.classList.toggle("active", item.dataset.target === valid));
-      window.scrollTo({ top: 0, behavior: "auto" });
-    }
     document.querySelectorAll(".nav-item").forEach(button => button.addEventListener("click", () => {
       document.querySelectorAll(".nav-item").forEach(item => item.classList.toggle("active", item === button));
       const target = button.dataset.target;
