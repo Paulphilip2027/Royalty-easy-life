@@ -39,6 +39,7 @@
         <button class="tab" data-mode="signup" type="button">Create account</button>
       </div>
       <form id="auth-form">
+        <label id="full-name-field" hidden>Full name<input id="full-name" type="text" autocomplete="name" minlength="2" maxlength="80" placeholder="Your full name"></label>
         <label>Email address<input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
         <label>Password<input id="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></label>
         <button class="primary-button" id="auth-submit" type="submit">Sign in</button>
