@@ -89,3 +89,15 @@ html{scroll-behavior:smooth;scroll-padding-top:86px}body{background:radial-gradi
 .dialog-close{position:absolute;right:13px;top:9px;border:0;background:transparent;color:#f7e3a2;font-size:28px}
 .dialog-action{width:100%;margin-top:12px}.dialog-message{min-height:18px;color:#f4d77f;font-size:12px;line-height:1.4}
 @media(max-width:390px){.verified-pill{font-size:7px;padding:4px}.account-profile-card{gap:8px;padding:12px}}
+
+
+/* Dedicated administrator workspace */
+.admin-workspace{min-height:calc(100svh - 90px);padding:18px 0 34px;color:#f8f4e8}
+.admin-topbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px;border:1px solid #d9b65e66;border-radius:18px;background:linear-gradient(130deg,#173d2c,#081a12);box-shadow:0 12px 30px #0005}
+.admin-topbar .eyebrow{margin:0 0 5px;font-size:10px;letter-spacing:.15em}.admin-topbar h1{margin:0;color:#ffedb5;font-size:23px}.admin-topbar small{display:block;margin-top:4px;color:#b8c7ba}
+.admin-role{padding:7px 9px;border:1px solid #e6c66d;border-radius:20px;color:#f5d982;font-size:9px;font-weight:800;letter-spacing:.08em;white-space:nowrap}
+.admin-welcome{padding:25px 5px 14px}.admin-welcome h2{margin:4px 0 7px;color:#fff0bd;font-size:23px}.admin-welcome p:last-child{max-width:520px;color:#bdc9be;font-size:13px;line-height:1.5}
+.admin-section-nav{display:flex;gap:8px;overflow-x:auto;padding:5px 0 15px}.admin-section-nav a{flex:0 0 auto;padding:9px 13px;border:1px solid #d8b65d66;border-radius:20px;color:#f4dfa0;text-decoration:none;font-size:12px;font-weight:700;background:#10271d}
+.admin-workspace .admin-card{margin:0 0 18px;padding:18px;background:linear-gradient(145deg,#10291f,#091810);border:1px solid #d7b45b66;border-radius:19px}
+.admin-readonly-note{padding:13px;border:1px solid #d7b45b44;border-radius:13px;background:#10271d;color:#bdc9be;font-size:12px;line-height:1.5}.admin-signout{width:100%;margin-top:14px}
+.admin-mode .app-page,.admin-mode .bottom-nav{display:none!important}.admin-mode .admin-workspace{display:block}.admin-workspace[hidden]{display:none!important}
