@@ -7,7 +7,7 @@
   <meta name="description" content="Royalty Easy Life — everyday digital services, wallet and airtime-to-cash.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=admin-interactive-20261209">
   <title>Royalty Easy Life</title>
 </head>
 <body>
@@ -58,6 +58,7 @@
         <p class="admin-status" id="admin-status">Checking administrator access…</p>
         <div class="provider-check-row" id="admin-provider"><button class="outline-button" id="vtugate-check" type="button">Check VTUGATE connection</button><p class="provider-check-result" id="vtugate-check-result" role="status" aria-live="polite">Provider status not checked yet.</p></div>
         <div class="admin-metrics" id="admin-metrics"></div>
+        <section class="admin-detail-panel" id="admin-detail-panel" hidden aria-live="polite"><div class="admin-detail-heading"><h3 id="admin-detail-title">Details</h3><button class="outline-button" id="admin-detail-close" type="button">Close</button></div><div id="admin-detail-content"></div></section>
         <div class="admin-subheading" id="admin-orders-section">Recent service orders</div>
         <div id="admin-orders" class="admin-list"><p class="empty-state">Loading…</p></div>
         <div class="admin-subheading" id="admin-transactions-section">Recent financial transactions</div>
@@ -151,6 +152,6 @@
   <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="config.js"></script>
-  <script src="app.js"></script>
+  <script src="app.js?v=admin-interactive-20261209"></script>
 </body>
 </html>
