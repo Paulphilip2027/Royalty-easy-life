@@ -188,6 +188,7 @@
       document.querySelectorAll(".app-page").forEach(page => { page.hidden = true; });
       const nav = $("bottom-nav"); if (nav) nav.hidden = true;
       panel.hidden = false;
+      window.scrollTo({ top: 0, behavior: "auto" });
       if (providerButton) providerButton.hidden = true;
       const reason = data?.error || error?.message || "The administrator service did not return a valid response.";
       $("admin-status").textContent = "Administrator dashboard could not load: " + reason + " · Please refresh and try again.";
@@ -200,6 +201,7 @@
     document.querySelectorAll(".app-page").forEach(page => { page.hidden = true; });
     const nav = $("bottom-nav"); if (nav) nav.hidden = true;
     panel.hidden = false;
+      window.scrollTo({ top: 0, behavior: "auto" });
     if (providerButton) providerButton.hidden = false;
     $("admin-status").textContent = "Super administrator · Secure overview updated " + new Date(data.generated_at).toLocaleString("en-NG");
     const summary = data.summary || {};
