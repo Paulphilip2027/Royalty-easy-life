@@ -14,3 +14,8 @@
 .admin-row { display: flex; flex-direction: column; gap: 4px; padding: 10px 0; border-bottom: 1px solid #e8ece7; overflow-wrap: anywhere; }
 .admin-row strong { font-size: .84rem; color: #20352b; }
 @media (min-width: 640px) { .admin-metrics { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+
+.provider-check-row { display: grid; gap: 8px; margin: 12px 0 4px; }
+.provider-check-result { margin: 0; color: #456; font-size: .8rem; line-height: 1.5; overflow-wrap: anywhere; }
+#vtugate-check:disabled { opacity: .65; }
