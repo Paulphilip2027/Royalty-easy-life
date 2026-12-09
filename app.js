@@ -9,6 +9,9 @@
     window.setTimeout(() => node.classList.remove("show"), 2800);
   }
   function showMessage(text) { message.textContent = text || ""; }
+  function money(kobo, currency = "NGN") {
+    return new Intl.NumberFormat("en-NG", { style: "currency", currency }).format(Number(kobo || 0) / 100);
+  }
   function setMode(next) {
     mode = next;
     document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
@@ -21,6 +24,58 @@
     customerArea.hidden = !session;
     $("signed-in-email").textContent = session?.user?.email || "";
     $("welcome-title").textContent = session ? "Your account is ready" : "Welcome to Royalty Easy Life";
+    if (!session) {
+      $("wallet-balance").textContent = "₦0.00";
+      $("wallet-status").textContent = "Sign in to view your wallet.";
+      $("transaction-list").replaceChildren(Object.assign(document.createElement("p"), { className: "empty-state", textContent: "Sign in to view your transactions." }));
+    }
+  }
+  function renderTransactions(rows) {
+    const list = $("transaction-list");
+    list.replaceChildren();
+    if (!rows?.length) {
+      list.append(Object.assign(document.createElement("p"), { className: "empty-state", textContent: "No transactions yet." }));
+      return;
+    }
+    rows.forEach(tx => {
+      const item = document.createElement("article"); item.className = "transaction-item";
+      const details = document.createElement("div"); details.className = "transaction-details";
+      const title = document.createElement("strong");
+      title.textContent = tx.description || String(tx.transaction_type || "Wallet transaction").replaceAll("_", " ");
+      const meta = document.createElement("small");
+      const date = tx.created_at ? new Date(tx.created_at).toLocaleString("en-NG", { dateStyle: "medium", timeStyle: "short" }) : "";
+      meta.textContent = [date, tx.reference].filter(Boolean).join(" · ");
+      details.append(title, meta);
+      const amount = document.createElement("strong"); amount.className = "transaction-amount";
+      amount.textContent = money(tx.amount_kobo, tx.currency || "NGN");
+      const status = document.createElement("small"); status.className = "transaction-status";
+      status.textContent = String(tx.status || "pending").replaceAll("_", " ");
+      const value = document.createElement("div"); value.className = "transaction-value";
+      value.append(amount, status); item.append(details, value); list.append(item);
+    });
+  }
+  async function loadDashboard(session) {
+    if (!session?.user?.id || !client) return;
+    $("wallet-status").textContent = "Refreshing securely…";
+    const [walletResult, txResult] = await Promise.all([
+      client.rpc("get_my_wallet_balance"),
+      client.from("financial_transactions")
+        .select("id,reference,transaction_type,amount_kobo,currency,status,description,created_at")
+        .eq("user_id", session.user.id)
+        .order("created_at", { ascending: false }).limit(10)
+    ]);
+    if (walletResult.error) {
+      $("wallet-balance").textContent = "Unavailable";
+      $("wallet-status").textContent = "Wallet temporarily unavailable. Please try again.";
+    } else {
+      const wallet = Array.isArray(walletResult.data) ? walletResult.data[0] : walletResult.data;
+      $("wallet-balance").textContent = wallet ? money(wallet.balance_kobo, wallet.currency || "NGN") : "₦0.00";
+      $("wallet-status").textContent = wallet ? (wallet.wallet_status === "active" ? "Your wallet is active." : "Wallet status: " + wallet.wallet_status) : "No wallet account is linked to this profile yet.";
+    }
+    if (txResult.error) {
+      renderTransactions([]);
+      $("transaction-list").firstChild.textContent = "Transaction history is temporarily unavailable.";
+    } else renderTransactions(txResult.data);
   }
   async function init() {
     $("year").textContent = new Date().getFullYear();
@@ -35,7 +90,11 @@
     const { data, error } = await client.auth.getSession();
     if (error) showMessage("Could not restore your session. Please sign in again.");
     renderSession(data?.session || null);
-    client.auth.onAuthStateChange((_event, session) => renderSession(session));
+    if (data?.session) loadDashboard(data.session);
+    client.auth.onAuthStateChange((_event, session) => {
+      renderSession(session);
+      Promise.resolve().then(() => session ? loadDashboard(session) : undefined);
+    });
     $("auth-form").addEventListener("submit", async (event) => {
       event.preventDefault(); showMessage("");
       const email = $("email").value.trim(), password = $("password").value;
