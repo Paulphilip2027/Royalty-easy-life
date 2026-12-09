@@ -201,8 +201,32 @@
       if (customerArea.hidden) $("email").focus(); else toast("Your account is signed in.");
     });
     document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
-    document.querySelectorAll(".service-tile").forEach(b => b.addEventListener("click", () => {
-      toast(b.dataset.service + " is not enabled for live transactions yet.");
+    const sheet = $("service-sheet"), backdrop = $("sheet-backdrop");
+    function closeServiceSheet() { if (sheet) sheet.hidden = true; if (backdrop) backdrop.hidden = true; }
+    function openServiceSheet(name) {
+      const descriptions = {
+        "Airtime":"Choose your mobile network and top-up amount. This purchase flow will open when provider pricing and live purchase verification are complete.",
+        "Data":"Browse verified data plans and select a recipient. Plan IDs, pricing and purchase processing are still being checked before launch.",
+        "TV Subscription":"TV provider selection, smart-card verification and package payment will be enabled after the provider workflow is tested.",
+        "Electricity":"Choose your distribution company, verify your meter and pay securely once the electricity provider connection is approved.",
+        "Call Credit":"Customer-funded voice bundles are part of the current service plan. Internet voice calling (VoIP) is reserved for a future version.",
+        "Airtime-to-Cash":"Submit an eligible airtime conversion request. Wallet credit will only happen after the matching cash settlement is independently confirmed."
+      };
+      $("service-sheet-title").textContent = name;
+      $("service-sheet-copy").textContent = descriptions[name] || "This service is being prepared for a secure launch.";
+      $("sheet-orb").textContent = ({Airtime:"₦",Data:"◈","TV Subscription":"▣",Electricity:"ϟ","Call Credit":"◖","Airtime-to-Cash":"⇄"})[name] || "✦";
+      sheet.hidden = false; backdrop.hidden = false;
+    }
+    document.querySelectorAll(".service-tile").forEach(b => b.addEventListener("click", () => openServiceSheet(b.dataset.service)));
+    $("service-sheet-close")?.addEventListener("click", closeServiceSheet);
+    $("service-sheet-ok")?.addEventListener("click", closeServiceSheet);
+    backdrop?.addEventListener("click", closeServiceSheet);
+    document.querySelectorAll(".nav-item").forEach(button => button.addEventListener("click", () => {
+      document.querySelectorAll(".nav-item").forEach(item => item.classList.toggle("active", item === button));
+      const target = button.dataset.target;
+      if (target === "home") window.scrollTo({ top: 0, behavior: "smooth" });
+      if (target === "history") $("history-section")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (target === "account") $("account-section")?.scrollIntoView({ behavior: "smooth", block: "center" });
     }));
   }
   if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
