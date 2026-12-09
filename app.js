@@ -9,6 +9,33 @@
     window.setTimeout(() => node.classList.remove("show"), 2800);
   }
   function showMessage(text) { message.textContent = text || ""; }
+  function loadSupabaseLibrary() {
+    if (window.supabase?.createClient) return Promise.resolve(true);
+    return new Promise(resolve => {
+      let finished = false, attempt = 0;
+      const sources = [
+        "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2",
+        "https://unpkg.com/@supabase/supabase-js@2"
+      ];
+      const finish = value => {
+        if (finished) return;
+        finished = true;
+        resolve(!!value);
+      };
+      const tryNext = () => {
+        if (window.supabase?.createClient) return finish(true);
+        if (attempt >= sources.length) return finish(false);
+        const script = document.createElement("script");
+        script.src = sources[attempt++];
+        script.async = true;
+        script.onload = () => finish(!!window.supabase?.createClient);
+        script.onerror = tryNext;
+        document.head.appendChild(script);
+      };
+      window.setTimeout(() => finish(!!window.supabase?.createClient), 9000);
+      tryNext();
+    });
+  }
   function showPage(target) {
     const valid = ["home", "history", "account"].includes(target) ? target : "home";
     document.querySelectorAll(".app-page").forEach(page => {
@@ -293,8 +320,9 @@
       showPage(target);
     }));
 
-    // Remote authentication is optional for the local interface to initialise.
-    if (!window.supabase || !cfg.supabaseUrl || !cfg.supabasePublishableKey) {
+    // Load the backend SDK only after local buttons and navigation are already active.
+    const sdkLoaded = await loadSupabaseLibrary();
+    if (!sdkLoaded || !cfg.supabaseUrl || !cfg.supabasePublishableKey) {
       renderSession(null);
       showMessage("Secure sign-in is temporarily unavailable. The app interface is still available; please retry the connection later.");
       return;
