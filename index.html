@@ -13,11 +13,9 @@
 <body>
   <div class="splash" id="splash" aria-label="Royalty Easy Life loading">
     <div class="splash-center">
-      <img class="brand-mark" src="./icon.svg" alt="Royalty Easy Life crowned green-and-gold emblem">
+      <img class="brand-mark" src="./icon-512.png" alt="Royalty Easy Life app logo">
       <div class="brand-name">ROYALTY EASY LIFE</div>
-      <div class="loading-dots" role="status" aria-label="Loading">
-        <span></span><span></span><span></span>
-      </div>
+      <div class="loading-dots" role="status" aria-label="Loading"><span></span><span></span><span></span></div>
       <p class="loading-caption">Loading your experience</p>
     </div>
     <div class="powered"><span>Powered by</span><strong>ROYALTY TECH LIMITED</strong></div>
@@ -25,11 +23,16 @@
 
   <main class="app-shell" id="app" hidden>
     <header class="topbar">
-      <div class="brand-lockup"><img class="mini-mark" src="./icon.svg" alt=""><span>Royalty Easy Life</span></div>
-      <button class="icon-button" id="account-button" aria-label="Account">●</button>
+      <div class="brand-lockup"><img class="mini-mark" src="./icon-512.png" alt=""><span>Royalty Easy Life</span></div>
+      <button class="icon-button" id="account-button" type="button" aria-label="Open account">●</button>
     </header>
-ion>
-    <section class="welcome auth-welcome" id="auth-welcome"><p class="eyebrow">YOUR DIGITAL SERVICES HUB</p><h1>Welcome to Royalty Easy Life</h1><p>Simple, secure access to everyday services.</p></section>
+
+    <section class="welcome auth-welcome" id="auth-welcome">
+      <p class="eyebrow">YOUR DIGITAL SERVICES HUB</p>
+      <h1>Welcome to Royalty Easy Life</h1>
+      <p>Simple, secure access to everyday services.</p>
+    </section>
+
     <section class="auth-card" id="auth-card">
       <div class="tabs">
         <button class="tab active" data-mode="login" type="button">Sign in</button>
@@ -43,34 +46,41 @@ ion>
         <p class="form-message" id="auth-message" role="status" aria-live="polite"></p>
       </form>
     </section>
+
     <div id="customer-area" hidden>
       <section class="app-page active" id="home-page" data-page="home">
-    <section class="welcome">
-      <p class="eyebrow">YOUR DIGITAL SERVICES HUB</p>
-      <h1 id="welcome-title">Welcome to Royalty Easy Life</h1>
-      <p>Simple, secure access to everyday services.</p>
-    </sect
-      <div class="section-heading"><div><p class="eyebrow">EXPLORE</p><h2>Our services</h2></div></div>
-      <section class="service-grid" id="service-grid">
-        <button class="service-tile" data-service="Airtime" type="button"><span class="service-art network-art"><span class="network-marks"><i class="mtn">MTN</i><i class="airtel">airtel</i><i class="glo">Glo</i><i class="nine">9mobile</i></span></span><b>Airtime</b><small>Top up any mobile network</small></button>
-        <button class="service-tile" data-service="Data" type="button"><span class="service-art network-art"><span class="network-marks"><i class="mtn">MTN</i><i class="airtel">airtel</i><i class="glo">Glo</i><i class="nine">9mobile</i></span></span><b>Data</b><small>Mobile internet bundles</small></button>
-        <button class="service-tile" data-service="TV Subscription" type="button"><span class="service-art provider-art"><span class="provider-marks"><i>DStv</i><i>GOtv</i><i>StarTimes</i></span></span><b>TV Subscription</b><small>Pay your TV package</small></button>
-        <button class="service-tile" data-service="Electricity" type="button"><span class="service-art provider-art"><span class="utility-symbol">ϟ</span></span><b>Electricity</b><small>Electricity bill payment</small></button>
-        <button class="service-tile" data-service="Call Credit" type="button"><span class="service-art network-art"><span class="network-marks"><i class="mtn">MTN</i><i class="airtel">airtel</i><i class="glo">Glo</i><i class="nine">9mobile</i></span></span><b>Call Credit</b><small>Customer-funded voice bundles</small></button>
-        <button class="service-tile" data-service="Airtime-to-Cash" type="button"><span class="service-art swap-art"><span class="network-marks"><i class="mtn">MTN</i><i class="airtel">airtel</i><i class="glo">Glo</i><i class="nine">9mobile</i></span><strong>⇄</strong></span><b>Airtime-to-Cash</b><small>Convert eligible network airtime</small></button>
-        <button class="service-tile planned-tile" data-service="Education PIN" type="button"><span class="service-art provider-art"><span class="utility-symbol">▤</span></span><b>Education PIN</b><small>Planned for a future release</small><em class="planned-label">PLANNED</em></button>
+        <section class="welcome">
+          <p class="eyebrow">YOUR DIGITAL SERVICES HUB</p>
+          <h1 id="welcome-title">Welcome to Royalty Easy Life</h1>
+          <p>Simple, secure access to everyday services.</p>
+        </section>
+        <div class="section-heading"><div><p class="eyebrow">EXPLORE</p><h2>Our services</h2></div></div>
+        <section class="service-grid" id="service-grid" aria-label="Available services">
+          <button class="service-tile" data-service="Airtime" type="button"><span class="service-art network-art"><span class="network-marks"><i class="mtn">MTN</i><i class="airtel">airtel</i><i class="glo">Glo</i><i class="nine">9mobile</i></span></span><b>Airtime</b><small>Top up any mobile network</small></button>
+          <button class="service-tile" data-service="Data" type="button"><span class="service-art network-art"><span class="network-marks"><i class="mtn">MTN</i><i class="airtel">airtel</i><i class="glo">Glo</i><i class="nine">9mobile</i></span></span><b>Data</b><small>Mobile internet bundles</small></button>
+          <button class="service-tile" data-service="TV Subscription" type="button"><span class="service-art provider-art"><span class="provider-marks"><i>DStv</i><i>GOtv</i><i>StarTimes</i></span></span><b>TV Subscription</b><small>Pay your TV package</small></button>
+          <button class="service-tile" data-service="Electricity" type="button"><span class="service-art provider-art"><span class="utility-symbol">ϟ</span></span><b>Electricity</b><small>Electricity bill payment</small></button>
+          <button class="service-tile" data-service="Call Credit" type="button"><span class="service-art network-art"><span class="network-marks"><i class="mtn">MTN</i><i class="airtel">airtel</i><i class="glo">Glo</i><i class="nine">9mobile</i></span></span><b>Call Credit</b><small>Customer-funded voice bundles</small></button>
+          <button class="service-tile" data-service="Airtime-to-Cash" type="button"><span class="service-art swap-art"><span class="network-marks"><i class="mtn">MTN</i><i class="airtel">airtel</i><i class="glo">Glo</i><i class="nine">9mobile</i></span><strong>⇄</strong></span><b>Airtime-to-Cash</b><small>Convert eligible network airtime</small></button>
+          <button class="service-tile planned-tile" data-service="Education PIN" type="button"><span class="service-art provider-art"><span class="utility-symbol">▤</span></span><b>Education PIN</b><small>Planned for a future release</small><em class="planned-label">PLANNED</em></button>
+        </section>
+        <section class="notice"><strong>Secure service access</strong><p>Services will accept payments only after provider connections, pricing and transaction checks are verified.</p></section>
       </section>
-      <section class="notice"><strong>Secure service access</strong><p>Services will accept payments only after provider connections, pricing and transaction checks are verified.</p></section>
-      </section>
+
       <section class="app-page" id="history-page" data-page="history" hidden>
         <div class="page-heading"><p class="eyebrow">YOUR ACTIVITY</p><h1>Transaction History</h1><p>View your wallet and service transactions.</p></div>
-        <section class="history-card" id="history-section"><div class="history-heading"><div><p class="eyebrow">TRANSACTIONS</p><h2>All transactions</h2></div></div><div id="transaction-list" class="transaction-list"><p class="empty-state">Loading your transactions…</p></div></section>
+        <section class="history-card" id="history-section">
+          <div class="history-heading"><div><p class="eyebrow">TRANSACTIONS</p><h2>All transactions</h2></div></div>
+          <div id="transaction-list" class="transaction-list"><p class="empty-state">Loading your transactions…</p></div>
+        </section>
       </section>
+
       <section class="app-page" id="account-page" data-page="account" hidden>
         <div class="page-heading"><p class="eyebrow">YOUR ACCOUNT</p><h1>Wallet</h1><p>Your secure Royalty Easy Life wallet.</p></div>
         <section class="wallet-card"><div><span class="eyebrow light">AVAILABLE WALLET BALANCE</span><h2 id="wallet-balance">₦0.00</h2><p id="wallet-status">Loading your secure wallet…</p></div><span class="wallet-symbol">₦</span></section>
         <div class="account-row" id="account-section"><span id="signed-in-email"></span><button class="outline-button" id="sign-out" type="button">Sign out</button></div>
       </section>
+
       <section class="admin-card" id="admin-panel" hidden>
         <div class="history-heading"><div><p class="eyebrow">RESTRICTED ACCESS</p><h2>Administrator overview</h2></div><span class="history-note">Private</span></div>
         <p class="admin-status" id="admin-status">Checking administrator access…</p>
@@ -81,20 +91,22 @@ ion>
         <div class="admin-subheading">Recent financial transactions</div>
         <div id="admin-transactions" class="admin-list"><p class="empty-state">Loading…</p></div>
       </section>
-      
+
       <nav class="bottom-nav" id="bottom-nav" aria-label="Main navigation">
         <button class="nav-item active" data-target="home" type="button"><span class="nav-symbol">⌂</span><small>Home</small></button>
         <button class="nav-item" data-target="history" type="button"><span class="nav-symbol">↗</span><small>Transaction History</small></button>
         <button class="nav-item" data-target="account" type="button"><span class="nav-symbol">♙</span><small>Account</small></button>
       </nav>
     </div>
+
     <footer>© <span id="year"></span> Royalty Tech Limited. All rights reserved.</footer>
   </main>
+
   <section class="service-sheet" id="service-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="service-sheet-title">
     <button class="sheet-close" id="service-sheet-close" type="button" aria-label="Close">×</button>
     <div class="sheet-orb" id="sheet-orb">✦</div><p class="eyebrow">ROYALTY EASY LIFE</p><h2 id="service-sheet-title">Service</h2>
     <p id="service-sheet-copy">This service is being prepared.</p>
-    <div class="sheet-status"> <span class="status-dot"></span> Secure launch checks in progress</div>
+    <div class="sheet-status"><span class="status-dot"></span> Secure launch checks in progress</div>
     <button class="primary-button" id="service-sheet-ok" type="button">Got it</button>
   </section>
   <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
