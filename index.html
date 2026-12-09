@@ -11,10 +11,16 @@
   <title>Royalty Easy Life</title>
 </head>
 <body>
-  <div class="splash" id="splash">
-    <div class="brand-mark">R</div>
-    <div class="brand-name">ROYALTY EASY LIFE</div>
-    <div class="powered">Powered by <strong>ROYALTY TECH LIMITED</strong></div>
+  <div class="splash" id="splash" aria-label="Royalty Easy Life loading">
+    <div class="splash-center">
+      <div class="brand-mark" aria-hidden="true"><span>R</span><i></i></div>
+      <div class="brand-name">ROYALTY EASY LIFE</div>
+      <div class="loading-dots" role="status" aria-label="Loading">
+        <span></span><span></span><span></span>
+      </div>
+      <p class="loading-caption">Loading your experience</p>
+    </div>
+    <div class="powered"><span>Powered by</span><strong>ROYALTY TECH LIMITED</strong></div>
   </div>
 
   <main class="app-shell" id="app" hidden>
