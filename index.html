@@ -59,6 +59,15 @@
         <button class="service-tile" data-service="Airtime-to-Cash" type="button"><span>⇄</span><b>Airtime-to-Cash</b><small>Settlement verification required</small></button>
       </section>
       <section class="notice"><strong>Account security</strong><p>Payments and service purchases remain disabled until provider pricing, purchase processing and settlement checks are verified.</p></section>
+      <section class="admin-card" id="admin-panel" hidden>
+        <div class="history-heading"><div><p class="eyebrow">RESTRICTED ACCESS</p><h2>Administrator overview</h2></div><span class="history-note">Private</span></div>
+        <p class="admin-status" id="admin-status">Checking administrator access…</p>
+        <div class="admin-metrics" id="admin-metrics"></div>
+        <div class="admin-subheading">Recent service orders</div>
+        <div id="admin-orders" class="admin-list"><p class="empty-state">Loading…</p></div>
+        <div class="admin-subheading">Recent financial transactions</div>
+        <div id="admin-transactions" class="admin-list"><p class="empty-state">Loading…</p></div>
+      </section>
       <div class="account-row"><span id="signed-in-email"></span><button class="outline-button" id="sign-out" type="button">Sign out</button></div>
     </div>
     <footer>© <span id="year"></span> Royalty Tech Limited. All rights reserved.</footer>
