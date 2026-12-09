@@ -2,7 +2,7 @@
   const $ = (id) => document.getElementById(id);
   const splash = $("splash"), app = $("app"), authCard = $("auth-card"), customerArea = $("customer-area");
   const message = $("auth-message"), submit = $("auth-submit");
-  let mode = "login", client = null;
+  let mode = "login", client = null, adminViewActive = true;
 
   function toast(text) {
     const node = $("toast"); node.textContent = text; node.classList.add("show");
@@ -161,13 +161,20 @@
   }
 
     $("admin-detail-close")?.addEventListener("click", () => { $("admin-detail-panel").hidden = true; });
-    $("admin-return-services")?.addEventListener("click", () => {
-      $("admin-panel").hidden = true;
+    $("admin-return-services")?.addEventListener("click", (event) => {
+      event.preventDefault();
+      adminViewActive = false;
+      const panel = $("admin-panel");
+      if (panel) panel.hidden = true;
       customerArea.classList.remove("admin-mode");
+      document.querySelectorAll(".app-page").forEach(page => { page.hidden = page.dataset.page !== "home"; });
       const nav = $("bottom-nav"); if (nav) nav.hidden = false;
       showPage("home");
+      window.scrollTo({ top: 0, behavior: "auto" });
     });
-    $("admin-open-control")?.addEventListener("click", () => {
+    $("admin-open-control")?.addEventListener("click", (event) => {
+      event.preventDefault();
+      adminViewActive = true;
       $("admin-panel").hidden = false;
       customerArea.classList.add("admin-mode");
       document.querySelectorAll(".app-page").forEach(page => { page.hidden = true; });
@@ -212,11 +219,13 @@
       return;
     }
     const adminShortcut = $("admin-open-control"); if (adminShortcut) adminShortcut.hidden = false;
-    customerArea.classList.add("admin-mode");
-    document.querySelectorAll(".app-page").forEach(page => { page.hidden = true; });
-    const nav = $("bottom-nav"); if (nav) nav.hidden = true;
-    panel.hidden = false;
+    if (adminViewActive) {
+      customerArea.classList.add("admin-mode");
+      document.querySelectorAll(".app-page").forEach(page => { page.hidden = true; });
+      const nav = $("bottom-nav"); if (nav) nav.hidden = true;
+      panel.hidden = false;
       window.scrollTo({ top: 0, behavior: "auto" });
+    }
     if (providerButton) providerButton.hidden = false;
     $("admin-status").textContent = "Super administrator · Secure overview updated " + new Date(data.generated_at).toLocaleString("en-NG");
     const summary = data.summary || {};
