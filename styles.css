@@ -67,3 +67,25 @@ html{scroll-behavior:smooth;scroll-padding-top:86px}body{background:radial-gradi
 @media(min-width:600px){.service-art.network-art,.service-art.provider-art,.service-art.swap-art{height:68px}}
 
 .auth-welcome{padding:28px 0 18px}.auth-welcome h1{font-size:clamp(24px,5vw,34px);margin:0 0 8px;color:#fff0bd}.auth-welcome p:last-child{color:#b6c2b8;margin:0}
+
+
+/* Functional account centre and settings */
+.account-profile-card{display:flex;align-items:center;gap:12px;padding:15px;margin:16px 0;border:1px solid #e8c66b55;border-radius:17px;background:linear-gradient(135deg,#153a2a,#0a1b14);min-width:0}
+.profile-avatar,.settings-icon{display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;border-radius:13px;background:linear-gradient(145deg,#f7e4a2,#c18f32);color:#15271b;font-size:22px;font-weight:900}
+.profile-copy{display:flex;flex:1;flex-direction:column;gap:4px;min-width:0}.profile-copy strong{color:#fff0bd;font-size:13px;overflow-wrap:anywhere}.profile-copy small{color:#b6c2b8;font-size:10px}
+.verified-pill{font-size:8px;letter-spacing:.7px;color:#f3d77e;border:1px solid #e8c66b77;border-radius:20px;padding:5px 7px;white-space:nowrap}
+.settings-group{margin:17px 0;padding:16px 14px;border:1px solid #e8c66b44;border-radius:18px;background:linear-gradient(145deg,#112c20,#081810);box-shadow:0 10px 25px #0003}
+.settings-group h2{margin:0 0 9px;color:#f6dfa0;font-size:15px}
+.settings-item,.preference-item{width:100%;min-height:66px;display:flex;align-items:center;gap:12px;padding:10px 2px;border:0;border-top:1px solid #ffffff16;background:transparent;color:#fff0c2;text-align:left;text-decoration:none;cursor:pointer}
+.settings-item>span:nth-child(2),.preference-item>span{display:flex;flex:1;flex-direction:column;gap:4px;min-width:0}.settings-item strong,.preference-item strong{font-size:12px;color:#fff0c2}.settings-item small,.preference-item small{font-size:10px;color:#adbdaf;line-height:1.4}.settings-item>b{font-size:25px;color:#e8c66b;font-weight:400}.settings-icon{width:36px;height:36px;flex-basis:36px;font-size:18px;border-radius:11px}.settings-link{box-sizing:border-box}
+.preference-toggle{appearance:none;flex:0 0 42px;width:42px;height:24px;margin:0;border:1px solid #829083;border-radius:20px;background:#33443a;position:relative;cursor:pointer}
+.preference-toggle:after{content:"";position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#f4e4b0;transition:transform .18s}
+.preference-toggle:checked{background:#c49a3e;border-color:#f1d27a}.preference-toggle:checked:after{transform:translateX(18px);background:#10251a}
+.signout-button{width:100%;padding:14px;margin:10px 0;border:1px solid #d28a70;border-radius:13px;background:#3a1b17;color:#ffd7c7;font-weight:800}
+.account-footnote,.dialog-note{color:#b4c1b5;font-size:11px;line-height:1.6;text-align:center}
+.settings-dialog{position:fixed;z-index:50;inset:0;display:grid;place-items:center;padding:18px;background:#000b;backdrop-filter:blur(5px)}
+.settings-dialog-card{position:relative;width:min(100%,420px);padding:23px 19px 19px;border:1px solid #e8c66b;border-radius:22px;background:linear-gradient(145deg,#173b2b,#071910);box-shadow:0 22px 70px #000b}
+.settings-dialog-card h2{margin:0 0 15px;color:#ffedb1;font-size:21px}.settings-dialog-card label{display:block}
+.dialog-close{position:absolute;right:13px;top:9px;border:0;background:transparent;color:#f7e3a2;font-size:28px}
+.dialog-action{width:100%;margin-top:12px}.dialog-message{min-height:18px;color:#f4d77f;font-size:12px;line-height:1.4}
+@media(max-width:390px){.verified-pill{font-size:7px;padding:4px}.account-profile-card{gap:8px;padding:12px}}
