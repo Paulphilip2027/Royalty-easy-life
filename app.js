@@ -164,6 +164,15 @@
     const panel = $("admin-panel");
     if (!panel || !client) return;
     const providerButton = $("vtugate-check");
+    const adminSignOut = $("admin-sign-out");
+    if (adminSignOut && !adminSignOut.dataset.bound) {
+      adminSignOut.addEventListener("click", async () => {
+        adminSignOut.disabled = true;
+        const { error } = await client.auth.signOut();
+        if (error) { adminSignOut.disabled = false; toast("Sign out failed. Please try again."); }
+      });
+      adminSignOut.dataset.bound = "true";
+    }
     if (providerButton && !providerButton.dataset.bound) { providerButton.addEventListener("click", checkProviderStatus); providerButton.dataset.bound = "true"; }
     const { data, error } = await client.functions.invoke("admin-overview", { body: { limit: 8 } });
     if (error || !data?.success) {
@@ -374,7 +383,7 @@
       if (data?.session) { loadDashboard(data.session); loadAdminDashboard(); }
       client.auth.onAuthStateChange((_event, session) => {
         renderSession(session);
-        Promise.resolve().then(() => { if (session) { loadDashboard(session); loadAdminDashboard(); } else { const panel = $("admin-panel"); if (panel) panel.hidden = true; } });
+        Promise.resolve().then(() => { if (session) { loadDashboard(session); loadAdminDashboard(); } else { const panel = $("admin-panel"); if (panel) panel.hidden = true; customerArea.classList.remove("admin-mode"); const nav = $("bottom-nav"); if (nav) nav.hidden = false; } });
       });
     } catch (error) {
       client = null;
