@@ -145,6 +145,9 @@
       const { data, error } = await client.functions.invoke("vtugate-test", { body: {} });
       if (error || !data?.success) throw new Error(data?.error || error?.message || "Connection check failed.");
       const account = data.account || {};
+      if (typeof account.wallet_balance === "number" && Number.isFinite(account.wallet_balance)) {
+        window.dispatchEvent(new CustomEvent("royalty:provider-balance", { detail: account.wallet_balance }));
+      }
       resultNode.textContent = [
         "Connected",
         account.account_status ? "Account: " + account.account_status : "",
@@ -229,6 +232,7 @@
     if (providerButton) providerButton.hidden = false;
     $("admin-status").textContent = "Super administrator · Secure overview updated " + new Date(data.generated_at).toLocaleString("en-NG");
     const summary = data.summary || {};
+    window.dispatchEvent(new CustomEvent("royalty:finance-data", { detail: data.finance || null }));
     const metrics = [
       ["Customers", summary.customers], ["Wallets", summary.wallets],
       ["Service orders", summary.service_orders], ["Pending orders", summary.pending_service_orders],
