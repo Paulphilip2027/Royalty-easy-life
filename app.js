@@ -160,6 +160,7 @@
     }
   }
 
+    $("admin-detail-close")?.addEventListener("click", () => { $("admin-detail-panel").hidden = true; });
   async function loadAdminDashboard() {
     const panel = $("admin-panel");
     if (!panel || !client) return;
@@ -209,11 +210,43 @@
       ["Airtime-to-Cash review", summary.airtime_to_cash_needs_review],
       ["Active products", String(summary.active_products ?? 0) + " / " + String(summary.catalogue_products ?? 0)]
     ];
-    $("admin-metrics").replaceChildren(...metrics.map(([label, value]) => {
-      const card = document.createElement("div"); card.className = "admin-metric";
+    const detailSets = {
+      customers: { title: "Registered customers", rows: data.recent_customers || [], empty: "No customer records were returned." },
+      wallets: { title: "Customer wallets", rows: data.wallet_accounts || [], empty: "No wallet records were returned." },
+      service_orders: { title: "All recent service orders", rows: data.recent_service_orders || [], empty: "No service orders have been recorded." },
+      pending_service_orders: { title: "Pending service orders", rows: data.pending_service_orders || [], empty: "There are no pending service orders." },
+      financial_transactions: { title: "Financial transactions", rows: data.recent_transactions || [], empty: "No financial transactions have been recorded." },
+      pending_financial_transactions: { title: "Pending transactions", rows: data.pending_transactions || [], empty: "There are no pending financial transactions." },
+      airtime_to_cash_needs_review: { title: "Airtime-to-Cash requests for review", rows: data.pending_airtime_to_cash || [], empty: "There are no Airtime-to-Cash requests awaiting review." },
+      active_products: { title: "Service catalogue", rows: data.service_catalogue || [], empty: "No catalogue records were returned." }
+    };
+    const metricKeys = ["customers","wallets","service_orders","pending_service_orders","financial_transactions","pending_financial_transactions","airtime_to_cash_needs_review","active_products"];
+    $("admin-metrics").replaceChildren(...metrics.map(([label, value], index) => {
+      const card = document.createElement("button"); card.type = "button"; card.className = "admin-metric admin-metric-button";
+      card.setAttribute("aria-label", "Open " + label + " details");
       const name = document.createElement("small"); name.textContent = label;
       const count = document.createElement("strong"); count.textContent = String(value ?? 0);
-      card.append(name, count); return card;
+      const hint = document.createElement("span"); hint.className = "admin-metric-hint"; hint.textContent = "View details →";
+      card.append(name, count, hint);
+      card.addEventListener("click", () => {
+        const detail = detailSets[metricKeys[index]];
+        $("admin-detail-title").textContent = detail.title;
+        const target = $("admin-detail-content"); target.replaceChildren();
+        if (!detail.rows.length) target.append(Object.assign(document.createElement("p"), { className: "empty-state", textContent: detail.empty }));
+        detail.rows.forEach(row => {
+          const item = document.createElement("div"); item.className = "admin-row";
+          const main = document.createElement("strong");
+          const meta = document.createElement("small");
+          const labelText = row.full_name || row.order_reference || row.reference || row.service_type || row.provider || row.currency || "Record";
+          main.textContent = labelText;
+          const pieces = [row.phone, row.currency, row.status, row.network, row.service_type, row.created_at ? new Date(row.created_at).toLocaleString("en-NG") : ""].filter(Boolean);
+          meta.textContent = pieces.join(" · ") || "Record details";
+          item.append(main, meta); target.append(item);
+        });
+        $("admin-detail-panel").hidden = false;
+        $("admin-detail-panel").scrollIntoView({behavior:"smooth",block:"start"});
+      });
+      return card;
     }));
     function renderRows(targetId, rows, fields) {
       const target = $(targetId); target.replaceChildren();
