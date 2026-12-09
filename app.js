@@ -35,6 +35,9 @@
     $("auth-welcome").hidden = !!session;
     customerArea.hidden = !session;
     $("signed-in-email").textContent = session?.user?.email || "";
+    $("account-profile-email").textContent = session?.user?.email || "Your account";
+    $("profile-email-input").value = session?.user?.email || "";
+    $("account-profile-created").textContent = session?.user?.created_at ? "Member since " + new Date(session.user.created_at).toLocaleDateString("en-NG", { year: "numeric", month: "long" }) : "Royalty Easy Life customer";
     $("welcome-title").textContent = session ? "Your account is ready" : "Welcome to Royalty Easy Life";
     if (!session) {
       showPage("home");
@@ -213,6 +216,58 @@
     $("sign-out").addEventListener("click", async () => {
       const { error } = await client.auth.signOut();
       if (error) toast("Sign out failed. Please try again."); else toast("You have signed out.");
+    });
+    const preferenceKeys = ["transaction-notifications", "promotion-notifications"];
+    preferenceKeys.forEach(id => {
+      const control = $(id);
+      control.checked = localStorage.getItem("royalty-" + id) === "true";
+      control.addEventListener("change", () => {
+        localStorage.setItem("royalty-" + id, String(control.checked));
+        toast("Preference saved on this device.");
+      });
+    });
+    function openSettingsDialog(id) {
+      document.querySelectorAll(".settings-dialog").forEach(dialog => { dialog.hidden = dialog.id !== id; });
+    }
+    document.querySelectorAll("[data-close-dialog]").forEach(button => button.addEventListener("click", () => {
+      button.closest(".settings-dialog").hidden = true;
+    }));
+    $("open-profile-settings").addEventListener("click", () => openSettingsDialog("profile-dialog"));
+    $("open-security-settings").addEventListener("click", () => {
+      $("password-update-form").reset();
+      $("password-update-message").textContent = "";
+      openSettingsDialog("security-dialog");
+    });
+    $("about-app").addEventListener("click", () => openSettingsDialog("about-dialog"));
+    document.querySelectorAll(".settings-dialog").forEach(dialog => dialog.addEventListener("click", event => {
+      if (event.target === dialog) dialog.hidden = true;
+    }));
+    $("refresh-account").addEventListener("click", async () => {
+      const { data } = await client.auth.getSession();
+      if (data?.session) { await loadDashboard(data.session); toast("Wallet information refreshed."); }
+      else toast("Please sign in again to refresh your wallet.");
+    });
+    $("password-update-form").addEventListener("submit", async event => {
+      event.preventDefault();
+      const password = $("new-password").value;
+      if (password !== $("confirm-password").value) {
+        $("password-update-message").textContent = "The passwords do not match.";
+        return;
+      }
+      const button = $("password-update-submit");
+      button.disabled = true; button.textContent = "Updating…";
+      $("password-update-message").textContent = "";
+      try {
+        const { error } = await client.auth.updateUser({ password });
+        if (error) throw error;
+        $("password-update-form").reset();
+        $("password-update-message").textContent = "Your password has been updated successfully.";
+        toast("Password updated.");
+      } catch (error) {
+        $("password-update-message").textContent = error?.message || "Password could not be updated. Please try again.";
+      } finally {
+        button.disabled = false; button.textContent = "Update password";
+      }
     });
     $("account-button").addEventListener("click", () => {
       if (customerArea.hidden) $("email").focus(); else showPage("account");
