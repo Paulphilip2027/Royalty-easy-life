@@ -55,6 +55,13 @@
     document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
     submit.textContent = mode === "login" ? "Sign in" : "Create account";
     $("password").autocomplete = mode === "login" ? "current-password" : "new-password";
+    const nameField = $("full-name-field");
+    const nameInput = $("full-name");
+    if (nameField && nameInput) {
+      nameField.hidden = mode !== "signup";
+      nameInput.required = mode === "signup";
+      if (mode !== "signup") nameInput.value = "";
+    }
     showMessage("");
   }
   function renderSession(session) {
@@ -205,9 +212,14 @@
       const email = $("email").value.trim(), password = $("password").value;
       submit.disabled = true; submit.textContent = "Please wait…";
       try {
+        const fullName = $("full-name").value.trim();
+        if (mode === "signup" && fullName.length < 2) {
+          showMessage("Enter your full name to create your account.");
+          return;
+        }
         const result = mode === "login"
           ? await client.auth.signInWithPassword({ email, password })
-          : await client.auth.signUp({ email, password });
+          : await client.auth.signUp({ email, password, options: { data: { full_name: fullName } } });
         if (result.error) throw result.error;
         if (mode === "signup" && !result.data.session) {
           showMessage("Account created. Check your email to confirm your address, then sign in.");
