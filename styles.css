@@ -45,3 +45,9 @@ html{scroll-behavior:smooth;scroll-padding-top:86px}body{background:radial-gradi
 @keyframes royalDot{0%,65%,100%{transform:translateY(0) scale(.78);opacity:.55}32%{transform:translateY(-7px) scale(1.18);opacity:1;box-shadow:0 0 13px #fff0a0,0 0 24px #f2d477}}
 @keyframes royalHalo{0%{transform:scale(.94);opacity:.85}75%,100%{transform:scale(1.16);opacity:0}}
 @media(prefers-reduced-motion:reduce){.loading-dots span,.brand-mark:after{animation:none}}
+
+
+/* Use the actual Royalty Easy Life crowned green-and-gold brand emblem */
+.splash .brand-mark{display:block;width:clamp(142px,38vw,176px);height:auto;aspect-ratio:1;object-fit:contain;border:0;border-radius:50%;padding:0;background:transparent;box-shadow:0 0 0 5px #e8c66b20,0 0 0 10px #e8c66b12,0 0 38px #f2d47b88;filter:drop-shadow(0 8px 18px #0008);text-shadow:none;letter-spacing:normal}
+.splash .brand-mark:before,.splash .brand-mark:after{content:none;display:none}
+.brand-lockup .mini-mark{display:block;width:42px;height:42px;object-fit:cover;border-radius:50%;padding:0;background:transparent;border:1px solid #e8c66b;box-shadow:0 0 13px #e8c66b44}
