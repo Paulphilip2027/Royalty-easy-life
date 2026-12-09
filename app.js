@@ -170,23 +170,11 @@
   async function init() {
     $("year").textContent = new Date().getFullYear();
     const cfg = window.ROYALTY_CONFIG || {};
-    if (!window.supabase || !cfg.supabaseUrl || !cfg.supabasePublishableKey) {
-      showMessage("App configuration is missing. Please contact support.");
-      return;
-    }
-    client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabasePublishableKey, {
-      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
-    });
-    const { data, error } = await client.auth.getSession();
-    if (error) showMessage("Could not restore your session. Please sign in again.");
-    renderSession(data?.session || null);
-    if (data?.session) { loadDashboard(data.session); loadAdminDashboard(); }
-    client.auth.onAuthStateChange((_event, session) => {
-      renderSession(session);
-      Promise.resolve().then(() => { if (session) { loadDashboard(session); loadAdminDashboard(); } else { const panel = $("admin-panel"); if (panel) panel.hidden = true; } });
-    });
+    // Bind local interface controls before checking any remote service.
+    // This keeps navigation and service information sheets responsive offline.
     $("auth-form").addEventListener("submit", async (event) => {
       event.preventDefault(); showMessage("");
+      if (!client) { showMessage("Sign-in is temporarily unavailable because the secure connection has not loaded. Please try again shortly."); return; }
       const email = $("email").value.trim(), password = $("password").value;
       submit.disabled = true; submit.textContent = "Please wait…";
       try {
@@ -207,6 +195,7 @@
     });
     $("reset-password").addEventListener("click", async () => {
       const email = $("email").value.trim();
+      if (!client) return showMessage("Password reset is temporarily unavailable. Please try again shortly.");
       if (!email) return showMessage("Enter your email address first.");
       const { error } = await client.auth.resetPasswordForEmail(email, {
         redirectTo: window.location.origin + window.location.pathname
@@ -214,6 +203,7 @@
       showMessage(error ? error.message : "If the email is registered, a password reset link will be sent.");
     });
     $("sign-out").addEventListener("click", async () => {
+      if (!client) return toast("Secure sign-out is unavailable while the connection is offline.");
       const { error } = await client.auth.signOut();
       if (error) toast("Sign out failed. Please try again."); else toast("You have signed out.");
     });
@@ -244,12 +234,14 @@
       if (event.target === dialog) dialog.hidden = true;
     }));
     $("refresh-account").addEventListener("click", async () => {
+      if (!client) return toast("Wallet refresh is temporarily unavailable.");
       const { data } = await client.auth.getSession();
       if (data?.session) { await loadDashboard(data.session); toast("Wallet information refreshed."); }
       else toast("Please sign in again to refresh your wallet.");
     });
     $("password-update-form").addEventListener("submit", async event => {
       event.preventDefault();
+      if (!client) { $("password-update-message").textContent = "Password update is temporarily unavailable. Please try again shortly."; return; }
       const password = $("new-password").value;
       if (password !== $("confirm-password").value) {
         $("password-update-message").textContent = "The passwords do not match.";
@@ -300,6 +292,30 @@
       const target = button.dataset.target;
       showPage(target);
     }));
+
+    // Remote authentication is optional for the local interface to initialise.
+    if (!window.supabase || !cfg.supabaseUrl || !cfg.supabasePublishableKey) {
+      renderSession(null);
+      showMessage("Secure sign-in is temporarily unavailable. The app interface is still available; please retry the connection later.");
+      return;
+    }
+    try {
+      client = window.supabase.createClient(cfg.supabaseUrl, cfg.supabasePublishableKey, {
+        auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+      });
+      const { data, error } = await client.auth.getSession();
+      if (error) showMessage("Could not restore your session. Please sign in again.");
+      renderSession(data?.session || null);
+      if (data?.session) { loadDashboard(data.session); loadAdminDashboard(); }
+      client.auth.onAuthStateChange((_event, session) => {
+        renderSession(session);
+        Promise.resolve().then(() => { if (session) { loadDashboard(session); loadAdminDashboard(); } else { const panel = $("admin-panel"); if (panel) panel.hidden = true; } });
+      });
+    } catch (error) {
+      client = null;
+      renderSession(null);
+      showMessage("Secure connection could not be started. Please refresh and try again.");
+    }
   }
   if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
   window.addEventListener("load", () => {
