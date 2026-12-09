@@ -113,15 +113,22 @@
         </div>
       </section>
 
-      <section class="admin-card" id="admin-panel" hidden>
-        <div class="history-heading"><div><p class="eyebrow">RESTRICTED ACCESS</p><h2>Administrator overview</h2></div><span class="history-note">Private</span></div>
+      <section class="admin-workspace" id="admin-panel" hidden aria-label="Administrator workspace">
+        <header class="admin-topbar"><div><p class="eyebrow">ROYALTY TECH LIMITED</p><h1>Administration</h1><small>Royalty Easy Life control centre</small></div><span class="admin-role">SUPER ADMIN</span></header>
+        <div class="admin-welcome"><p class="eyebrow">SECURE CONTROL CENTRE</p><h2>Good day, Administrator</h2><p>Monitor platform activity and provider connectivity from this private workspace.</p></div>
+        <nav class="admin-section-nav" aria-label="Administrator sections"><a href="#admin-overview">Overview</a><a href="#admin-provider">Provider</a><a href="#admin-orders-section">Orders</a><a href="#admin-transactions-section">Transactions</a></nav>
+        <section class="admin-card" id="admin-overview">
+          <div class="history-heading"><div><p class="eyebrow">PLATFORM MONITORING</p><h2>Administrator overview</h2></div><span class="history-note">Private</span></div>
         <p class="admin-status" id="admin-status">Checking administrator access…</p>
-        <div class="provider-check-row"><button class="outline-button" id="vtugate-check" type="button">Check VTUGATE connection</button><p class="provider-check-result" id="vtugate-check-result" role="status" aria-live="polite">Provider status not checked yet.</p></div>
+        <div class="provider-check-row" id="admin-provider"><button class="outline-button" id="vtugate-check" type="button">Check VTUGATE connection</button><p class="provider-check-result" id="vtugate-check-result" role="status" aria-live="polite">Provider status not checked yet.</p></div>
         <div class="admin-metrics" id="admin-metrics"></div>
-        <div class="admin-subheading">Recent service orders</div>
+        <div class="admin-subheading" id="admin-orders-section">Recent service orders</div>
         <div id="admin-orders" class="admin-list"><p class="empty-state">Loading…</p></div>
-        <div class="admin-subheading">Recent financial transactions</div>
+        <div class="admin-subheading" id="admin-transactions-section">Recent financial transactions</div>
         <div id="admin-transactions" class="admin-list"><p class="empty-state">Loading…</p></div>
+        <p class="admin-readonly-note">This workspace currently provides secure monitoring. Customer management, catalogue editing and transaction actions will be enabled only after their dedicated permissions and workflows are implemented and tested.</p>
+        <button class="signout-button admin-signout" id="admin-sign-out" type="button">Sign out securely</button>
+        </section>
       </section>
 
       <nav class="bottom-nav" id="bottom-nav" aria-label="Main navigation">
