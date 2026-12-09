@@ -239,6 +239,7 @@
       openSettingsDialog("security-dialog");
     });
     $("about-app").addEventListener("click", () => openSettingsDialog("about-dialog"));
+    $("contact-support").addEventListener("click", () => openSettingsDialog("support-dialog"));
     document.querySelectorAll(".settings-dialog").forEach(dialog => dialog.addEventListener("click", event => {
       if (event.target === dialog) dialog.hidden = true;
     }));
