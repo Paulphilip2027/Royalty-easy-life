@@ -65,3 +65,5 @@ html{scroll-behavior:smooth;scroll-padding-top:86px}body{background:radial-gradi
 .service-art.swap-art{position:relative;flex-direction:column;gap:1px}.service-art.swap-art .network-marks{gap:4px}.service-art.swap-art .network-marks i{font-size:9px;padding:4px 5px}.service-art.swap-art strong{font-size:21px;line-height:18px;color:#ffe69b;text-shadow:0 0 12px #e8c66b}
 .planned-tile{opacity:.82;border-style:dashed}.planned-label{align-self:flex-start;font-size:9px;font-style:normal;font-weight:900;letter-spacing:1px;color:#f3d77e;border:1px solid #e8c66b88;border-radius:20px;padding:4px 8px}
 @media(min-width:600px){.service-art.network-art,.service-art.provider-art,.service-art.swap-art{height:68px}}
+
+.auth-welcome{padding:28px 0 18px}.auth-welcome h1{font-size:clamp(24px,5vw,34px);margin:0 0 8px;color:#fff0bd}.auth-welcome p:last-child{color:#b6c2b8;margin:0}
