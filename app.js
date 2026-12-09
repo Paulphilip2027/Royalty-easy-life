@@ -104,9 +104,12 @@
       button.textContent = "Check VTUGATE connection";
     }
   }
-\n  async function loadAdminDashboard() {
+
+  async function loadAdminDashboard() {
     const panel = $("admin-panel");
-    if (!panel || !client) return;\n    const providerButton = $("vtugate-check");\n    if (providerButton && !providerButton.dataset.bound) { providerButton.addEventListener("click", checkProviderStatus); providerButton.dataset.bound = "true"; }
+    if (!panel || !client) return;
+    const providerButton = $("vtugate-check");
+    if (providerButton && !providerButton.dataset.bound) { providerButton.addEventListener("click", checkProviderStatus); providerButton.dataset.bound = "true"; }
     const { data, error } = await client.functions.invoke("admin-overview", { body: { limit: 8 } });
     if (error || !data?.success) {
       panel.hidden = true;
@@ -147,7 +150,8 @@
     renderRows("admin-transactions", data.recent_transactions, row =>
       [row.reference, row.transaction_type, money(row.amount_kobo, row.currency || "NGN")].filter(Boolean).join(" · "));
   }
-\n  async function init() {
+
+  async function init() {
     $("year").textContent = new Date().getFullYear();
     const cfg = window.ROYALTY_CONFIG || {};
     if (!window.supabase || !cfg.supabaseUrl || !cfg.supabasePublishableKey) {
