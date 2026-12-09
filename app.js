@@ -34,7 +34,7 @@
     authCard.hidden = !!session;
     $("auth-welcome").hidden = !!session;
     customerArea.hidden = !session;
-    $("signed-in-email").textContent = session?.user?.email || "";
+    // The former standalone account-row email element was removed when the Account Centre was introduced.
     $("account-profile-email").textContent = session?.user?.email || "Your account";
     $("profile-email-input").value = session?.user?.email || "";
     $("account-profile-created").textContent = session?.user?.created_at ? "Member since " + new Date(session.user.created_at).toLocaleDateString("en-NG", { year: "numeric", month: "long" }) : "Royalty Easy Life customer";
