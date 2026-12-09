@@ -21,6 +21,7 @@
   }
   function renderSession(session) {
     authCard.hidden = !!session;
+    $("auth-welcome").hidden = !!session;
     customerArea.hidden = !session;
     $("signed-in-email").textContent = session?.user?.email || "";
     $("welcome-title").textContent = session ? "Your account is ready" : "Welcome to Royalty Easy Life";
