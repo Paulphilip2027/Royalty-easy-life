@@ -167,6 +167,16 @@
     if (providerButton && !providerButton.dataset.bound) { providerButton.addEventListener("click", checkProviderStatus); providerButton.dataset.bound = "true"; }
     const { data, error } = await client.functions.invoke("admin-overview", { body: { limit: 8 } });
     if (error || !data?.success) {
+      const statusCode = error?.context?.status;
+      if (statusCode === 401 || statusCode === 403 || data?.code === "NOT_ADMIN") {
+        panel.hidden = true;
+        customerArea.classList.remove("admin-mode");
+        const nav = $("bottom-nav"); if (nav) nav.hidden = false;
+        return;
+      }
+      customerArea.classList.add("admin-mode");
+      document.querySelectorAll(".app-page").forEach(page => { page.hidden = true; });
+      const nav = $("bottom-nav"); if (nav) nav.hidden = true;
       panel.hidden = false;
       if (providerButton) providerButton.hidden = true;
       const reason = data?.error || error?.message || "The administrator service did not return a valid response.";
@@ -176,9 +186,12 @@
       $("admin-transactions").replaceChildren(Object.assign(document.createElement("p"), { className: "empty-state", textContent: "Administrator data is unavailable until the dashboard connection is restored." }));
       return;
     }
+    customerArea.classList.add("admin-mode");
+    document.querySelectorAll(".app-page").forEach(page => { page.hidden = true; });
+    const nav = $("bottom-nav"); if (nav) nav.hidden = true;
     panel.hidden = false;
     if (providerButton) providerButton.hidden = false;
-    $("admin-status").textContent = "Authorised administrator · Updated " + new Date(data.generated_at).toLocaleString("en-NG");
+    $("admin-status").textContent = "Super administrator · Secure overview updated " + new Date(data.generated_at).toLocaleString("en-NG");
     const summary = data.summary || {};
     const metrics = [
       ["Customers", summary.customers], ["Wallets", summary.wallets],
