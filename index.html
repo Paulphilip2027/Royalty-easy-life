@@ -45,20 +45,20 @@
         <div><span class="eyebrow light">AVAILABLE WALLET BALANCE</span><h2 id="wallet-balance">₦0.00</h2><p id="wallet-status">Loading your secure wallet…</p></div>
         <span class="wallet-symbol">₦</span>
       </section>
-      <section class="history-card">
+      <section class="history-card" id="history-section">
         <div class="history-heading"><div><p class="eyebrow">YOUR ACCOUNT</p><h2>Recent transactions</h2></div><span class="history-note">Latest 10</span></div>
         <div id="transaction-list" class="transaction-list"><p class="empty-state">Loading your transactions…</p></div>
       </section>
       <div class="section-heading"><div><p class="eyebrow">EXPLORE</p><h2>Our services</h2></div></div>
       <section class="service-grid" id="service-grid">
-        <button class="service-tile" data-service="Airtime" type="button"><span>▤</span><b>Airtime</b><small>Not yet enabled for live transactions</small></button>
-        <button class="service-tile" data-service="Data" type="button"><span>◉</span><b>Data</b><small>Not yet enabled for live transactions</small></button>
-        <button class="service-tile" data-service="TV" type="button"><span>▣</span><b>TV Subscription</b><small>Not yet enabled for live transactions</small></button>
-        <button class="service-tile" data-service="Electricity" type="button"><span>ϟ</span><b>Electricity</b><small>Not yet enabled for live transactions</small></button>
-        <button class="service-tile" data-service="Voice Bundles" type="button"><span>◖</span><b>Call Credit</b><small>Customer-funded bundles only</small></button>
-        <button class="service-tile" data-service="Airtime-to-Cash" type="button"><span>⇄</span><b>Airtime-to-Cash</b><small>Settlement verification required</small></button>
+        <button class="service-tile" data-service="Airtime" type="button"><span class="service-art art-airtime">₦</span><b>Airtime</b><small>Mobile top-up</small></button>
+        <button class="service-tile" data-service="Data" type="button"><span class="service-art art-data">◈</span><b>Data</b><small>Internet bundles</small></button>
+        <button class="service-tile" data-service="TV Subscription" type="button"><span class="service-art art-tv">▣</span><b>TV Subscription</b><small>Pay your TV package</small></button>
+        <button class="service-tile" data-service="Electricity" type="button"><span class="service-art art-power">ϟ</span><b>Electricity</b><small>Utility bill payments</small></button>
+        <button class="service-tile" data-service="Call Credit" type="button"><span class="service-art art-call">◖</span><b>Call Credit</b><small>Customer-funded bundles</small></button>
+        <button class="service-tile" data-service="Airtime-to-Cash" type="button"><span class="service-art art-cash">⇄</span><b>Airtime-to-Cash</b><small>Convert eligible airtime</small></button>
       </section>
-      <section class="notice"><strong>Account security</strong><p>Payments and service purchases remain disabled until provider pricing, purchase processing and settlement checks are verified.</p></section>
+      <section class="notice"><strong>Secure service access</strong><p>Some services are being prepared for launch. A service will only accept payment when its provider connection, pricing and transaction checks have been verified.</p></section>
       <section class="admin-card" id="admin-panel" hidden>
         <div class="history-heading"><div><p class="eyebrow">RESTRICTED ACCESS</p><h2>Administrator overview</h2></div><span class="history-note">Private</span></div>
         <p class="admin-status" id="admin-status">Checking administrator access…</p>
@@ -69,10 +69,23 @@
         <div class="admin-subheading">Recent financial transactions</div>
         <div id="admin-transactions" class="admin-list"><p class="empty-state">Loading…</p></div>
       </section>
-      <div class="account-row"><span id="signed-in-email"></span><button class="outline-button" id="sign-out" type="button">Sign out</button></div>
+      <div class="account-row" id="account-section"><span id="signed-in-email"></span><button class="outline-button" id="sign-out" type="button">Sign out</button></div>
+      <nav class="bottom-nav" id="bottom-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-target="home" type="button"><span class="nav-symbol">⌂</span><small>Home</small></button>
+        <button class="nav-item" data-target="history" type="button"><span class="nav-symbol">↗</span><small>Transaction History</small></button>
+        <button class="nav-item" data-target="account" type="button"><span class="nav-symbol">♙</span><small>Account</small></button>
+      </nav>
     </div>
     <footer>© <span id="year"></span> Royalty Tech Limited. All rights reserved.</footer>
   </main>
+  <section class="service-sheet" id="service-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="service-sheet-title">
+    <button class="sheet-close" id="service-sheet-close" type="button" aria-label="Close">×</button>
+    <div class="sheet-orb" id="sheet-orb">✦</div><p class="eyebrow">ROYALTY EASY LIFE</p><h2 id="service-sheet-title">Service</h2>
+    <p id="service-sheet-copy">This service is being prepared.</p>
+    <div class="sheet-status"> <span class="status-dot"></span> Secure launch checks in progress</div>
+    <button class="primary-button" id="service-sheet-ok" type="button">Got it</button>
+  </section>
+  <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
