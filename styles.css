@@ -101,3 +101,9 @@ html{scroll-behavior:smooth;scroll-padding-top:86px}body{background:radial-gradi
 .admin-workspace .admin-card{margin:0 0 18px;padding:18px;background:linear-gradient(145deg,#10291f,#091810);border:1px solid #d7b45b66;border-radius:19px}
 .admin-readonly-note{padding:13px;border:1px solid #d7b45b44;border-radius:13px;background:#10271d;color:#bdc9be;font-size:12px;line-height:1.5}.admin-signout{width:100%;margin-top:14px}
 .admin-mode .app-page,.admin-mode .bottom-nav{display:none!important}.admin-mode .admin-workspace{display:block}.admin-workspace[hidden]{display:none!important}
+
+
+/* Keep the authorised administrator workspace at the top and separate from customer screens. */
+#customer-area.admin-mode > .app-page,
+#customer-area.admin-mode > .bottom-nav { display: none !important; }
+#customer-area.admin-mode > .admin-workspace:not([hidden]) { display: block !important; }
