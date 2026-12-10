@@ -544,7 +544,7 @@
       $("sheet-orb").textContent = ({Airtime:"SIM",Data:"4G","TV Subscription":"TV",Electricity:"ϟ","Call Credit":"CALL","Airtime-to-Cash":"⇄","Education PIN":"PIN","Gift Cards":"GIFT"})[name] || "✦";
       sheet.hidden = false; backdrop.hidden = false;
     }
-    document.querySelectorAll(".service-tile").forEach(b => b.addEventListener("click", () => openServiceSheet(b.dataset.service)));
+    document.querySelectorAll(".service-tile").forEach(b => b.addEventListener("click", () => { if (b.dataset.service === "Loans") { window.open("https://www.easemoni.com/", "_blank", "noopener,noreferrer"); return; } openServiceSheet(b.dataset.service); }));
     $("service-sheet-close")?.addEventListener("click", closeServiceSheet);
     $("service-sheet-ok")?.addEventListener("click", closeServiceSheet);
     backdrop?.addEventListener("click", closeServiceSheet);
