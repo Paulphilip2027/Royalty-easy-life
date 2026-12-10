@@ -156,3 +156,16 @@ html[data-theme="dark"] .service-art.network-art,html[data-theme="dark"] .servic
 .splash:before{opacity:.24}.brand-name{color:#176d4b;text-shadow:0 2px 15px rgba(25,120,70,.12)}.loading-caption,.powered,.powered span{color:#47735b}.powered strong{color:#23865a;text-shadow:none}.loading-dots span{background:#35a875;box-shadow:0 0 9px rgba(53,168,117,.4)}
 html[data-theme="dark"] .splash{background:radial-gradient(ellipse at 50% 38%,rgba(42,132,79,.42) 0%,rgba(8,43,25,.88) 52%,rgba(4,17,11,.98) 100%);color:#d6f4df}
 html[data-theme="dark"] .brand-name{color:#d6f4df}html[data-theme="dark"] .loading-caption,html[data-theme="dark"] .powered,html[data-theme="dark"] .powered span{color:#b7d8c2}html[data-theme="dark"] .powered strong{color:#8fe0ae}
+
+
+/* Easy Life refinements: tap-to-edit wallet identifier and clean moon theme switch */
+.wallet-account-number-button{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:left;color:#fff!important;font:inherit;cursor:pointer;transition:background .18s,transform .18s}
+.wallet-account-number-button:active{transform:scale(.99);background:rgba(255,255,255,.2)}
+.wallet-account-number-button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.wallet-account-edit{flex:0 0 auto;font-size:10px;letter-spacing:.3px;color:#fff;opacity:.9}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:7px 12px;border:1px solid rgba(39,139,91,.25);border-radius:22px;background:rgba(48,170,105,.13);color:#176d4b;font:700 12px/1 system-ui,sans-serif;cursor:pointer;box-shadow:none}
+.theme-toggle .theme-moon{font-size:22px;line-height:1;color:#111}
+.theme-toggle .theme-label{white-space:nowrap}
+.theme-toggle:focus-visible{outline:2px solid #23865a;outline-offset:3px}
+html[data-theme="dark"] .theme-toggle{background:rgba(58,184,119,.2);color:#c7f6d7;border-color:rgba(113,207,151,.3)}
+html[data-theme="dark"] .theme-toggle .theme-moon{color:#fff}
