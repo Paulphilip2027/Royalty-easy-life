@@ -525,9 +525,6 @@
         button.disabled = false; button.textContent = "Update password";
       }
     });
-    $("account-button").addEventListener("click", () => {
-      if (customerArea.hidden) $("email").focus(); else showPage("account");
-    });
     document.querySelectorAll(".tab").forEach(b => b.addEventListener("click", () => setMode(b.dataset.mode)));
     const sheet = $("service-sheet"), backdrop = $("sheet-backdrop");
     function closeServiceSheet() { if (sheet) sheet.hidden = true; if (backdrop) backdrop.hidden = true; }
