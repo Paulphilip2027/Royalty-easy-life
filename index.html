@@ -7,12 +7,12 @@
   <meta name="description" content="Easy Life — everyday digital services, wallet and airtime-to-cash.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=easy-life-20261210-help-logo-v2">
+  <link rel="stylesheet" href="styles.css?v=easy-life-20261210-direct-auth-v1">
   <link rel="stylesheet" href="admin-finance.css?v=easy-life-20261210-help-logo-v2">
   <title>Easy Life</title>
 </head>
 <body>
-  <div class="splash" id="splash" aria-label="Easy Life loading">
+  <div class="splash" id="splash" aria-label="Easy Life loading" hidden>
     <div class="splash-center">
       <img class="brand-mark" src="./easy-life-logo.svg" alt="Easy Life app logo">
       <div class="brand-name">EASY LIFE</div>
@@ -22,7 +22,7 @@
     <div class="powered"><span>Powered by</span><strong>ROYALTY TECH LIMITED</strong></div>
   </div>
 
-  <main class="app-shell" id="app" hidden>
+  <main class="app-shell" id="app">
     <header class="topbar">
       <div class="brand-lockup"><img class="mini-mark" src="./easy-life-logo.svg" alt=""><span>Easy Life</span></div>
       <div class="topbar-actions"><button class="help-menu-button" id="help-menu-button" type="button" aria-haspopup="dialog" aria-controls="help-menu-dialog">Help</button></div>
@@ -36,8 +36,8 @@
 
     <section class="auth-card" id="auth-card">
       <div class="tabs">
-        <button class="tab active" data-mode="login" type="button">Sign in</button>
-        <button class="tab" data-mode="signup" type="button">Create account</button>
+        <button class="tab active" data-mode="login" type="button">Log In</button>
+        <button class="tab" data-mode="signup" type="button">Sign Up</button>
       </div>
       <form id="auth-form">
         <label id="full-name-field" hidden>Full name<input id="full-name" type="text" autocomplete="name" minlength="2" maxlength="80" placeholder="Your full name"></label>
