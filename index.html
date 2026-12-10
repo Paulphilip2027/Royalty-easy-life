@@ -25,7 +25,7 @@
   <main class="app-shell" id="app" hidden>
     <header class="topbar">
       <div class="brand-lockup"><img class="mini-mark" src="./icon-512.png" alt=""><span>Easy Life</span></div>
-      <div class="topbar-actions"><button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">◐</button><button class="icon-button" id="account-button" type="button" aria-label="Open account">●</button></div>
+      <div class="topbar-actions"><button class="theme-toggle" id="theme-toggle" type="button" aria-label="Turn on dark mode" title="Turn on dark mode"><span class="theme-moon" aria-hidden="true">☾</span><span class="theme-label">Turn on</span></button><button class="icon-button" id="account-button" type="button" aria-label="Open account">●</button></div>
     </header>
 
     <section class="welcome auth-welcome" id="auth-welcome">
@@ -114,7 +114,7 @@
 
       <section class="app-page" id="account-page" data-page="account" hidden>
         <div class="page-heading"><p class="eyebrow">YOUR ACCOUNT CENTRE</p><h1>Account</h1><p>Manage your profile, wallet and app preferences.</p></div>
-        <section class="wallet-card"><div><span class="eyebrow light">AVAILABLE WALLET BALANCE</span><h2 id="wallet-balance">₦0.00</h2><p id="wallet-status">Loading your secure wallet…</p><p class="wallet-account-number" id="wallet-account-number">Wallet account number: Loading…</p></div><span class="wallet-symbol">₦</span></section>
+        <section class="wallet-card"><div><span class="eyebrow light">AVAILABLE WALLET BALANCE</span><h2 id="wallet-balance">₦0.00</h2><p id="wallet-status">Loading your secure wallet…</p><button class="wallet-account-number wallet-account-number-button" id="wallet-account-number" type="button" aria-label="Set or edit your wallet account phone number"><span id="wallet-account-number-text">Wallet account number: Loading…</span><span class="wallet-account-edit" aria-hidden="true">Edit&nbsp;›</span></button></div><span class="wallet-symbol">₦</span></section>
         <section class="account-profile-card">
           <div class="profile-avatar" aria-hidden="true">♙</div><div class="profile-copy"><strong id="account-profile-email">Your account</strong><small id="account-profile-created">Easy Life customer</small></div>
           <span class="verified-pill">SIGNED IN</span>
