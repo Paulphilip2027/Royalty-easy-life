@@ -2,7 +2,7 @@
   const $ = (id) => document.getElementById(id);
   const splash = $("splash"), app = $("app"), authCard = $("auth-card"), customerArea = $("customer-area");
   const message = $("auth-message"), submit = $("auth-submit");
-  let mode = "login", client = null, adminViewActive = true;
+  let mode = "login", client = null, adminViewActive = false;
 
   function toast(text) {
     const node = $("toast"); node.textContent = text; node.classList.add("show");
@@ -53,7 +53,7 @@
   function setMode(next) {
     mode = next;
     document.querySelectorAll(".tab").forEach(b => b.classList.toggle("active", b.dataset.mode === mode));
-    submit.textContent = mode === "login" ? "Sign in" : "Create account";
+    submit.textContent = mode === "login" ? "Log In" : "Sign Up";
     $("password").autocomplete = mode === "login" ? "current-password" : "new-password";
     const nameField = $("full-name-field");
     const nameInput = $("full-name");
@@ -581,6 +581,8 @@
   }
   if ("serviceWorker" in navigator) window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => {}));
   window.addEventListener("load", () => {
-    window.setTimeout(() => { splash.hidden = true; app.hidden = false; init(); }, 1700);
+    splash.hidden = true;
+    app.hidden = false;
+    init();
   });
 })();
