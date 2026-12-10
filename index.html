@@ -4,18 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#073b2d">
-  <meta name="description" content="Royalty Easy Life — everyday digital services, wallet and airtime-to-cash.">
+  <meta name="description" content="Easy Life — everyday digital services, wallet and airtime-to-cash.">
   <link rel="manifest" href="manifest.webmanifest">
   <link rel="icon" href="icon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="styles.css?v=admin-services-toggle-20261209">
   <link rel="stylesheet" href="admin-finance.css?v=customers-20261209">
-  <title>Royalty Easy Life</title>
+  <title>Easy Life</title>
 </head>
 <body>
-  <div class="splash" id="splash" aria-label="Royalty Easy Life loading">
+  <div class="splash" id="splash" aria-label="Easy Life loading">
     <div class="splash-center">
-      <img class="brand-mark" src="./icon-512.png" alt="Royalty Easy Life app logo">
-      <div class="brand-name">ROYALTY EASY LIFE</div>
+      <img class="brand-mark" src="./icon-512.png" alt="Easy Life app logo">
+      <div class="brand-name">EASY LIFE</div>
       <div class="loading-dots" role="status" aria-label="Loading"><span></span><span></span><span></span></div>
       <p class="loading-caption">Loading your experience</p>
     </div>
@@ -24,13 +24,13 @@
 
   <main class="app-shell" id="app" hidden>
     <header class="topbar">
-      <div class="brand-lockup"><img class="mini-mark" src="./icon-512.png" alt=""><span>Royalty Easy Life</span></div>
-      <button class="icon-button" id="account-button" type="button" aria-label="Open account">●</button>
+      <div class="brand-lockup"><img class="mini-mark" src="./icon-512.png" alt=""><span>Easy Life</span></div>
+      <div class="topbar-actions"><button class="icon-button theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark mode" title="Switch theme">◐</button><button class="icon-button" id="account-button" type="button" aria-label="Open account">●</button></div>
     </header>
 
     <section class="welcome auth-welcome" id="auth-welcome">
       <p class="eyebrow">YOUR DIGITAL SERVICES HUB</p>
-      <h1>Welcome to Royalty Easy Life</h1>
+      <h1>Welcome to Easy Life</h1>
       <p>Simple, secure access to everyday services.</p>
     </section>
 
@@ -41,6 +41,7 @@
       </div>
       <form id="auth-form">
         <label id="full-name-field" hidden>Full name<input id="full-name" type="text" autocomplete="name" minlength="2" maxlength="80" placeholder="Your full name"></label>
+        <label id="phone-field" hidden>Mobile phone number<input id="phone" type="tel" inputmode="tel" autocomplete="tel" minlength="10" maxlength="16" pattern="\\+?[0-9]{10,15}" placeholder="+2348012345678"></label>
         <label>Email address<input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
         <label>Password<input id="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></label>
         <button class="primary-button" id="auth-submit" type="submit">Sign in</button>
@@ -51,7 +52,7 @@
 
     <div id="customer-area" hidden>
       <section class="admin-workspace" id="admin-panel" hidden aria-label="Administrator workspace">
-        <header class="admin-topbar"><div><p class="eyebrow">ROYALTY TECH LIMITED</p><h1>Administration</h1><small>Royalty Easy Life control centre</small></div><div class="admin-topbar-actions"><span class="admin-role">SUPER ADMIN</span><button class="outline-button" id="admin-return-services" type="button">Return to services</button></div></header>
+        <header class="admin-topbar"><div><p class="eyebrow">ROYALTY TECH LIMITED</p><h1>Administration</h1><small>Easy Life control centre</small></div><div class="admin-topbar-actions"><span class="admin-role">SUPER ADMIN</span><button class="outline-button" id="admin-return-services" type="button">Return to services</button></div></header>
         <div class="admin-welcome"><p class="eyebrow">SECURE CONTROL CENTRE</p><h2>Good day, Administrator</h2><p>Monitor platform activity and provider connectivity from this private workspace.</p></div>
         <nav class="admin-section-nav" aria-label="Administrator sections"><a href="#admin-overview">Overview</a><a href="#admin-customers-section">Customers</a><a href="#admin-provider">Provider</a><a href="#admin-orders-section">Orders</a><a href="#admin-transactions-section">Transactions</a></nav>
         <section class="admin-card" id="admin-overview">
@@ -86,7 +87,7 @@
       <section class="app-page active" id="home-page" data-page="home">
         <section class="welcome">
           <p class="eyebrow">YOUR DIGITAL SERVICES HUB</p>
-          <h1 id="welcome-title">Welcome to Royalty Easy Life</h1>
+          <h1 id="welcome-title">Welcome to Easy Life</h1>
           <p>Simple, secure access to everyday services.</p>
         </section>
         <div class="section-heading"><div><p class="eyebrow">EXPLORE</p><h2>Our services</h2></div><button class="outline-button" id="admin-open-control" type="button" hidden>Admin Control</button></div>
@@ -97,6 +98,7 @@
           <button class="service-tile" data-service="Electricity" type="button"><span class="service-art provider-art"><span class="utility-symbol">ϟ</span></span><b>Electricity</b><small>Electricity bill payment</small></button>
           <button class="service-tile" data-service="Call Credit" type="button"><span class="service-art network-art"><span class="network-marks"><i class="mtn">MTN</i><i class="airtel">airtel</i><i class="glo">Glo</i><i class="nine">9mobile</i></span></span><b>Call Credit</b><small>Customer-funded voice bundles</small></button>
           <button class="service-tile" data-service="Airtime-to-Cash" type="button"><span class="service-art swap-art"><span class="network-marks"><i class="mtn">MTN</i><i class="airtel">airtel</i><i class="glo">Glo</i><i class="nine">9mobile</i></span><strong>⇄</strong></span><b>Airtime-to-Cash</b><small>Convert eligible network airtime</small></button>
+          <button class="service-tile planned-tile" data-service="Gift Cards" type="button"><span class="service-art provider-art"><span class="utility-symbol">▣</span></span><b>Gift Cards</b><small>Buy and sell supported gift cards</small><em class="planned-label">PREPARING</em></button>
           <button class="service-tile planned-tile" data-service="Education PIN" type="button"><span class="service-art provider-art"><span class="utility-symbol">▤</span></span><b>Education PIN</b><small>Planned for a future release</small><em class="planned-label">PLANNED</em></button>
         </section>
         <section class="notice"><strong>Secure service access</strong><p>Services will accept payments only after provider connections, pricing and transaction checks are verified.</p></section>
@@ -112,9 +114,9 @@
 
       <section class="app-page" id="account-page" data-page="account" hidden>
         <div class="page-heading"><p class="eyebrow">YOUR ACCOUNT CENTRE</p><h1>Account</h1><p>Manage your profile, wallet and app preferences.</p></div>
-        <section class="wallet-card"><div><span class="eyebrow light">AVAILABLE WALLET BALANCE</span><h2 id="wallet-balance">₦0.00</h2><p id="wallet-status">Loading your secure wallet…</p></div><span class="wallet-symbol">₦</span></section>
+        <section class="wallet-card"><div><span class="eyebrow light">AVAILABLE WALLET BALANCE</span><h2 id="wallet-balance">₦0.00</h2><p id="wallet-status">Loading your secure wallet…</p><p class="wallet-account-number" id="wallet-account-number">Wallet account number: Loading…</p></div><span class="wallet-symbol">₦</span></section>
         <section class="account-profile-card">
-          <div class="profile-avatar" aria-hidden="true">♙</div><div class="profile-copy"><strong id="account-profile-email">Your account</strong><small id="account-profile-created">Royalty Easy Life customer</small></div>
+          <div class="profile-avatar" aria-hidden="true">♙</div><div class="profile-copy"><strong id="account-profile-email">Your account</strong><small id="account-profile-created">Easy Life customer</small></div>
           <span class="verified-pill">SIGNED IN</span>
         </section>
         <section class="settings-group" aria-label="Account settings">
@@ -131,19 +133,19 @@
         <section class="settings-group" aria-label="Help and support">
           <h2>Help & support</h2>
           <button class="settings-item" id="contact-support" type="button"><span class="settings-icon">?</span><span><strong>Contact support</strong><small>Support contact details</small></span><b>›</b></button>
-          <button class="settings-item" id="about-app" type="button"><span class="settings-icon">ⓘ</span><span><strong>About Royalty Easy Life</strong><small>App information and ownership</small></span><b>›</b></button>
+          <button class="settings-item" id="about-app" type="button"><span class="settings-icon">ⓘ</span><span><strong>About Easy Life</strong><small>App information and ownership</small></span><b>›</b></button>
         </section>
-        <button class="signout-button" id="sign-out" type="button">Sign out of Royalty Easy Life</button>
+        <button class="signout-button" id="sign-out" type="button">Sign out of Easy Life</button>
         <p class="account-footnote">Your wallet and transaction records are protected by your signed-in account. Never share your password or verification codes.</p>
         <div class="settings-dialog" id="profile-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="profile-dialog-title">
-          <div class="settings-dialog-card"><button class="dialog-close" data-close-dialog type="button" aria-label="Close">×</button><p class="eyebrow">YOUR DETAILS</p><h2 id="profile-dialog-title">Personal information</h2><label>Full name<input id="profile-full-name-input" type="text" readonly></label><label>Email address<input id="profile-email-input" type="email" readonly></label><p class="dialog-note">Your email is your sign-in identity. Contact support if you need help changing it.</p><button class="outline-button dialog-action" data-close-dialog type="button">Close</button></div>
+          <div class="settings-dialog-card"><button class="dialog-close" data-close-dialog type="button" aria-label="Close">×</button><p class="eyebrow">YOUR DETAILS</p><h2 id="profile-dialog-title">Personal information</h2><label>Full name<input id="profile-full-name-input" type="text" readonly></label><label>Email address<input id="profile-email-input" type="email" readonly></label><label>Mobile phone / wallet account number<input id="profile-phone-input" type="tel" inputmode="tel" autocomplete="tel" placeholder="+2348012345678"></label><p class="dialog-note">Your registered mobile number is also your Easy Life wallet account identifier. It is not a bank account number.</p><p class="dialog-message" id="phone-update-message" role="status" aria-live="polite"></p><button class="primary-button" id="save-phone-number" type="button">Save phone number</button><button class="outline-button dialog-action" data-close-dialog type="button">Close</button></div>
         </div>
         <div class="settings-dialog" id="security-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="security-dialog-title">
           <div class="settings-dialog-card"><button class="dialog-close" data-close-dialog type="button" aria-label="Close">×</button><p class="eyebrow">ACCOUNT PROTECTION</p><h2 id="security-dialog-title">Update password</h2><form id="password-update-form"><label>New password<input id="new-password" type="password" minlength="8" autocomplete="new-password" required placeholder="At least 8 characters"></label><label>Confirm new password<input id="confirm-password" type="password" minlength="8" autocomplete="new-password" required placeholder="Enter it again"></label><p class="dialog-message" id="password-update-message" role="status" aria-live="polite"></p><button class="primary-button" id="password-update-submit" type="submit">Update password</button></form></div>
         </div>
         <div class="settings-dialog" id="support-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="support-dialog-title"><div class="settings-dialog-card"><button class="dialog-close" data-close-dialog type="button" aria-label="Close">×</button><p class="eyebrow">HELP & SUPPORT</p><h2 id="support-dialog-title">Contact support</h2><p class="dialog-note">The official support contact channel has not yet been configured in this app. We have left this section ready rather than displaying an unverified email address.</p><button class="outline-button dialog-action" data-close-dialog type="button">Close</button></div></div>
         <div class="settings-dialog" id="about-dialog" hidden role="dialog" aria-modal="true" aria-labelledby="about-dialog-title">
-          <div class="settings-dialog-card"><button class="dialog-close" data-close-dialog type="button" aria-label="Close">×</button><p class="eyebrow">ROYALTY TECH LIMITED</p><h2 id="about-dialog-title">Royalty Easy Life</h2><p class="dialog-note">A secure digital services platform by Royalty Tech Limited. Some services are being prepared and will become available after provider and payment checks are completed.</p><button class="outline-button dialog-action" data-close-dialog type="button">Close</button></div>
+          <div class="settings-dialog-card"><button class="dialog-close" data-close-dialog type="button" aria-label="Close">×</button><p class="eyebrow">ROYALTY TECH LIMITED</p><h2 id="about-dialog-title">Easy Life</h2><p class="dialog-note">A secure digital services platform by Royalty Tech Limited. Some services are being prepared and will become available after provider and payment checks are completed.</p><button class="outline-button dialog-action" data-close-dialog type="button">Close</button></div>
         </div>
       </section>
 
@@ -159,7 +161,7 @@
 
   <section class="service-sheet" id="service-sheet" hidden role="dialog" aria-modal="true" aria-labelledby="service-sheet-title">
     <button class="sheet-close" id="service-sheet-close" type="button" aria-label="Close">×</button>
-    <div class="sheet-orb" id="sheet-orb">✦</div><p class="eyebrow">ROYALTY EASY LIFE</p><h2 id="service-sheet-title">Service</h2>
+    <div class="sheet-orb" id="sheet-orb">✦</div><p class="eyebrow">EASY LIFE</p><h2 id="service-sheet-title">Service</h2>
     <p id="service-sheet-copy">This service is being prepared.</p>
     <div class="sheet-status"><span class="status-dot"></span> Secure launch checks in progress</div>
     <button class="primary-button" id="service-sheet-ok" type="button">Got it</button>
