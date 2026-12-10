@@ -57,10 +57,17 @@
     $("password").autocomplete = mode === "login" ? "current-password" : "new-password";
     const nameField = $("full-name-field");
     const nameInput = $("full-name");
+    const phoneField = $("phone-field");
+    const phoneInput = $("phone");
     if (nameField && nameInput) {
       nameField.hidden = mode !== "signup";
       nameInput.required = mode === "signup";
       if (mode !== "signup") nameInput.value = "";
+    }
+    if (phoneField && phoneInput) {
+      phoneField.hidden = mode !== "signup";
+      phoneInput.required = mode === "signup";
+      if (mode !== "signup") phoneInput.value = "";
     }
     showMessage("");
   }
@@ -72,8 +79,9 @@
     $("account-profile-email").textContent = session?.user?.email || "Your account";
     $("profile-email-input").value = session?.user?.email || "";
     $("profile-full-name-input").value = session?.user?.user_metadata?.full_name || "";
-    $("account-profile-created").textContent = session?.user?.created_at ? "Member since " + new Date(session.user.created_at).toLocaleDateString("en-NG", { year: "numeric", month: "long" }) : "Royalty Easy Life customer";
-    $("welcome-title").textContent = session ? "Your account is ready" : "Welcome to Royalty Easy Life";
+    $("profile-phone-input").value = session?.user?.user_metadata?.phone || "";
+    $("account-profile-created").textContent = session?.user?.created_at ? "Member since " + new Date(session.user.created_at).toLocaleDateString("en-NG", { year: "numeric", month: "long" }) : "Easy Life customer";
+    $("welcome-title").textContent = session ? "Your account is ready" : "Welcome to Easy Life";
     if (!session) {
       showPage("home");
       $("wallet-balance").textContent = "₦0.00";
@@ -114,11 +122,15 @@
         .select("id,reference,transaction_type,amount_kobo,currency,status,description,created_at")
         .eq("user_id", session.user.id)
         .order("created_at", { ascending: false }).limit(10),
-      client.from("profiles").select("full_name").eq("id", session.user.id).maybeSingle()
+      client.from("profiles").select("full_name,phone").eq("id", session.user.id).maybeSingle(),
+      client.from("wallet_accounts").select("account_number").eq("user_id", session.user.id).eq("currency", "NGN").maybeSingle()
     ]);
-    if (!profileResult.error && profileResult.data?.full_name) {
-      $("profile-full-name-input").value = profileResult.data.full_name;
+    if (!profileResult.error && profileResult.data) {
+      if (profileResult.data.full_name) $("profile-full-name-input").value = profileResult.data.full_name;
+      $("profile-phone-input").value = profileResult.data.phone || "";
     }
+    const walletAccountNumber = accountResult?.data?.account_number || profileResult?.data?.phone || "";
+    $("wallet-account-number").textContent = walletAccountNumber ? "Wallet account number: " + walletAccountNumber : "Add your mobile number in Personal information to set your wallet account number.";
     if (walletResult.error) {
       $("wallet-balance").textContent = "Unavailable";
       $("wallet-status").textContent = "Wallet temporarily unavailable. Please try again.";
@@ -341,13 +353,18 @@
       submit.disabled = true; submit.textContent = "Please wait…";
       try {
         const fullName = $("full-name").value.trim();
+        const phone = $("phone").value.trim().replace(/[\\s()-]/g, "");
         if (mode === "signup" && fullName.length < 2) {
           showMessage("Enter your full name to create your account.");
           return;
         }
+        if (mode === "signup" && !/^\\+?[0-9]{10,15}$/.test(phone)) {
+          showMessage("Enter a valid mobile number, including your country code (for example, +234…).");
+          return;
+        }
         const result = mode === "login"
           ? await client.auth.signInWithPassword({ email, password })
-          : await client.auth.signUp({ email, password, options: { data: { full_name: fullName } } });
+          : await client.auth.signUp({ email, password, options: { data: { full_name: fullName, phone } } });
         if (result.error) throw result.error;
         if (mode === "signup" && !result.data.session) {
           showMessage("Account created. Check your email to confirm your address, then sign in.");
@@ -374,6 +391,23 @@
       const { error } = await client.auth.signOut();
       if (error) toast("Sign out failed. Please try again."); else toast("You have signed out.");
     });
+    const themeToggle = $("theme-toggle");
+    const savedTheme = localStorage.getItem("easy-life-theme");
+    document.documentElement.dataset.theme = savedTheme === "dark" ? "dark" : "light";
+    if (themeToggle) {
+      const syncThemeButton = () => {
+        const dark = document.documentElement.dataset.theme === "dark";
+        themeToggle.textContent = dark ? "☀" : "◐";
+        themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+        themeToggle.title = dark ? "Switch to light mode" : "Switch to dark mode";
+      };
+      syncThemeButton();
+      themeToggle.addEventListener("click", () => {
+        document.documentElement.dataset.theme = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+        localStorage.setItem("easy-life-theme", document.documentElement.dataset.theme);
+        syncThemeButton();
+      });
+    }
     const preferenceKeys = ["transaction-notifications", "promotion-notifications"];
     preferenceKeys.forEach(id => {
       const control = $(id);
@@ -389,7 +423,28 @@
     document.querySelectorAll("[data-close-dialog]").forEach(button => button.addEventListener("click", () => {
       button.closest(".settings-dialog").hidden = true;
     }));
-    $("open-profile-settings").addEventListener("click", () => openSettingsDialog("profile-dialog"));
+    $("open-profile-settings").addEventListener("click", () => {
+      $("phone-update-message").textContent = "";
+      openSettingsDialog("profile-dialog");
+    });
+    $("save-phone-number").addEventListener("click", async () => {
+      if (!client) return;
+      const sessionResult = await client.auth.getSession();
+      const userId = sessionResult.data?.session?.user?.id;
+      const phone = $("profile-phone-input").value.trim().replace(/[\\s()-]/g, "");
+      if (!userId) { $("phone-update-message").textContent = "Please sign in again."; return; }
+      if (!/^\\+?[0-9]{10,15}$/.test(phone)) { $("phone-update-message").textContent = "Enter a valid mobile number with country code."; return; }
+      const saveButton = $("save-phone-number"); saveButton.disabled = true; saveButton.textContent = "Saving…";
+      try {
+        const { error } = await client.from("profiles").update({ phone }).eq("id", userId);
+        if (error) throw error;
+        await loadDashboard(sessionResult.data.session);
+        $("phone-update-message").textContent = "Your phone number and wallet account identifier have been updated.";
+        toast("Wallet account number updated.");
+      } catch (error) {
+        $("phone-update-message").textContent = error?.message || "Phone number could not be saved.";
+      } finally { saveButton.disabled = false; saveButton.textContent = "Save phone number"; }
+    });
     $("open-security-settings").addEventListener("click", () => {
       $("password-update-form").reset();
       $("password-update-message").textContent = "";
@@ -443,11 +498,12 @@
         "Electricity":"Choose your distribution company, verify your meter and pay securely once the electricity provider connection is approved.",
         "Call Credit":"Customer-funded voice bundles are part of the current service plan. Internet voice calling (VoIP) is reserved for a future version.",
         "Airtime-to-Cash":"Choose your supported mobile network and submit an eligible airtime conversion request. Wallet credit will happen only after matching cash settlement is independently confirmed.",
-        "Education PIN":"Education PIN is planned for a future release. It is not available for purchase yet."
+        "Education PIN":"Education PIN is being prepared for a future release. It is not available for purchase yet.",
+        "Gift Cards":"Prepare to buy supported gift cards or submit eligible cards for sale. The Gift Card catalogue, live rates and settlement checks are being connected with VTUGATE; purchases and sales are not enabled yet."
       };
       $("service-sheet-title").textContent = name;
       $("service-sheet-copy").textContent = descriptions[name] || "This service is being prepared for a secure launch.";
-      $("sheet-orb").textContent = ({Airtime:"SIM",Data:"4G","TV Subscription":"TV",Electricity:"ϟ","Call Credit":"CALL","Airtime-to-Cash":"⇄","Education PIN":"PIN"})[name] || "✦";
+      $("sheet-orb").textContent = ({Airtime:"SIM",Data:"4G","TV Subscription":"TV",Electricity:"ϟ","Call Credit":"CALL","Airtime-to-Cash":"⇄","Education PIN":"PIN","Gift Cards":"GIFT"})[name] || "✦";
       sheet.hidden = false; backdrop.hidden = false;
     }
     document.querySelectorAll(".service-tile").forEach(b => b.addEventListener("click", () => openServiceSheet(b.dataset.service)));
