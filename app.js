@@ -130,7 +130,7 @@
       $("profile-phone-input").value = profileResult.data.phone || "";
     }
     const walletAccountNumber = accountResult?.data?.account_number || profileResult?.data?.phone || "";
-    $("wallet-account-number").textContent = walletAccountNumber ? "Wallet account number: " + walletAccountNumber : "Add your mobile number in Personal information to set your wallet account number.";
+    $("wallet-account-number-text").textContent = walletAccountNumber ? "Wallet account number: " + walletAccountNumber : "Tap to set your wallet account number";
     if (walletResult.error) {
       $("wallet-balance").textContent = "Unavailable";
       $("wallet-status").textContent = "Wallet temporarily unavailable. Please try again.";
@@ -397,9 +397,10 @@
     if (themeToggle) {
       const syncThemeButton = () => {
         const dark = document.documentElement.dataset.theme === "dark";
-        themeToggle.textContent = dark ? "☀" : "◐";
-        themeToggle.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
-        themeToggle.title = dark ? "Switch to light mode" : "Switch to dark mode";
+        const label = themeToggle.querySelector(".theme-label");
+        if (label) label.textContent = dark ? "Turn off" : "Turn on";
+        themeToggle.setAttribute("aria-label", dark ? "Turn off dark mode" : "Turn on dark mode");
+        themeToggle.title = dark ? "Turn off dark mode" : "Turn on dark mode";
       };
       syncThemeButton();
       themeToggle.addEventListener("click", () => {
@@ -423,10 +424,13 @@
     document.querySelectorAll("[data-close-dialog]").forEach(button => button.addEventListener("click", () => {
       button.closest(".settings-dialog").hidden = true;
     }));
-    $("open-profile-settings").addEventListener("click", () => {
+    const openPhoneEditor = () => {
       $("phone-update-message").textContent = "";
       openSettingsDialog("profile-dialog");
-    });
+      window.setTimeout(() => $("profile-phone-input").focus(), 80);
+    };
+    $("open-profile-settings").addEventListener("click", openPhoneEditor);
+    $("wallet-account-number").addEventListener("click", openPhoneEditor);
     $("save-phone-number").addEventListener("click", async () => {
       if (!client) return;
       const sessionResult = await client.auth.getSession();
