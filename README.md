@@ -3,9 +3,10 @@
 This is the customer-facing Progressive Web App (PWA) source package for Easy Life by Royalty Tech Limited.
 
 ## Included
-- Branded responsive customer interface
+- Easy Life branded responsive customer interface with translucent emerald styling and persistent light/dark mode
+- Customer mobile number stored as the internal NGN wallet account identifier
 - Supabase email/password sign-in, registration, session restore and password-reset request
-- Dashboard shell and V1 service catalogue presentation
+- Dashboard shell and V1 service catalogue presentation, including a prepared inactive Gift Cards section
 - PWA manifest, service worker and app icon
 - Public Supabase project URL and publishable browser key in `config.js`
 
