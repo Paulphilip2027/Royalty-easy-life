@@ -116,7 +116,7 @@
   async function loadDashboard(session) {
     if (!session?.user?.id || !client) return;
     $("wallet-status").textContent = "Refreshing securely…";
-    const [walletResult, txResult, profileResult] = await Promise.all([
+    const [walletResult, txResult, profileResult, accountResult] = await Promise.all([
       client.rpc("get_my_wallet_balance"),
       client.from("financial_transactions")
         .select("id,reference,transaction_type,amount_kobo,currency,status,description,created_at")
@@ -353,12 +353,12 @@
       submit.disabled = true; submit.textContent = "Please wait…";
       try {
         const fullName = $("full-name").value.trim();
-        const phone = $("phone").value.trim().replace(/[\\s()-]/g, "");
+        const phone = $("phone").value.trim().replace(/[\s()-]/g, "");
         if (mode === "signup" && fullName.length < 2) {
           showMessage("Enter your full name to create your account.");
           return;
         }
-        if (mode === "signup" && !/^\\+?[0-9]{10,15}$/.test(phone)) {
+        if (mode === "signup" && !/^\+?[0-9]{10,15}$/.test(phone)) {
           showMessage("Enter a valid mobile number, including your country code (for example, +234…).");
           return;
         }
@@ -431,9 +431,9 @@
       if (!client) return;
       const sessionResult = await client.auth.getSession();
       const userId = sessionResult.data?.session?.user?.id;
-      const phone = $("profile-phone-input").value.trim().replace(/[\\s()-]/g, "");
+      const phone = $("profile-phone-input").value.trim().replace(/[\s()-]/g, "");
       if (!userId) { $("phone-update-message").textContent = "Please sign in again."; return; }
-      if (!/^\\+?[0-9]{10,15}$/.test(phone)) { $("phone-update-message").textContent = "Enter a valid mobile number with country code."; return; }
+      if (!/^\+?[0-9]{10,15}$/.test(phone)) { $("phone-update-message").textContent = "Enter a valid mobile number with country code."; return; }
       const saveButton = $("save-phone-number"); saveButton.disabled = true; saveButton.textContent = "Saving…";
       try {
         const { error } = await client.from("profiles").update({ phone }).eq("id", userId);
