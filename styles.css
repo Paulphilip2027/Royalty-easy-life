@@ -169,3 +169,8 @@ html[data-theme="dark"] .brand-name{color:#d6f4df}html[data-theme="dark"] .loadi
 .theme-toggle:focus-visible{outline:2px solid #23865a;outline-offset:3px}
 html[data-theme="dark"] .theme-toggle{background:rgba(58,184,119,.2);color:#c7f6d7;border-color:rgba(113,207,151,.3)}
 html[data-theme="dark"] .theme-toggle .theme-moon{color:#fff}
+
+.help-menu-button{min-height:38px;padding:0 17px;border:1px solid rgba(39,139,91,.25);border-radius:22px;background:rgba(48,170,105,.13);color:#176d4b;font:800 13px/1 system-ui,sans-serif;letter-spacing:.2px;cursor:pointer;box-shadow:none}
+.help-menu-button:focus-visible{outline:2px solid #23865a;outline-offset:3px}
+.settings-dialog-card .settings-item{width:100%;margin:8px 0}
+html[data-theme="dark"] .help-menu-button{background:rgba(58,184,119,.2);color:#c7f6d7;border-color:rgba(113,207,151,.3)}
