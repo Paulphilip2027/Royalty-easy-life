@@ -1,5 +1,5 @@
-const CACHE_NAME = "easy-life-v20";
-const CORE = ["./", "./index.html", "./styles.css", "./config.js", "./app.js", "./manifest.webmanifest", "./icon.svg", "./easy-life-logo.svg", "./icon-192.png", "./icon-512.png"];
+const CACHE_NAME = "easy-life-v21";
+const CORE = ["./", "./index.html", "./styles.css", "./config.js", "./app.js", "./manifest.webmanifest", "./icon.svg", "./easy-life-logo.svg", "./easemonie-icon.svg", "./icon-192.png", "./icon-512.png"];
 self.addEventListener("install", event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(CORE)).then(() => self.skipWaiting()));
 });
