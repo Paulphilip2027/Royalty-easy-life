@@ -174,3 +174,7 @@ html[data-theme="dark"] .theme-toggle .theme-moon{color:#fff}
 .help-menu-button:focus-visible{outline:2px solid #23865a;outline-offset:3px}
 .settings-dialog-card .settings-item{width:100%;margin:8px 0}
 html[data-theme="dark"] .help-menu-button{background:rgba(58,184,119,.2);color:#c7f6d7;border-color:rgba(113,207,151,.3)}
+
+/* Loan tile: keep the service name primary and show the provider as a quiet subtitle. */
+.service-tile .service-provider-name{display:block;margin-top:-2px;font-size:9px;font-weight:600;letter-spacing:.35px;color:#82958a;line-height:1.2}
+html[data-theme="dark"] .service-tile .service-provider-name{color:#a7c0b1}
