@@ -488,6 +488,9 @@
       $("password-update-message").textContent = "";
       openSettingsDialog("security-dialog");
     });
+    $("help-menu-button").addEventListener("click", () => openSettingsDialog("help-menu-dialog"));
+    $("help-contact-support").addEventListener("click", () => openSettingsDialog("support-dialog"));
+    $("help-about-app").addEventListener("click", () => openSettingsDialog("about-dialog"));
     $("about-app").addEventListener("click", () => openSettingsDialog("about-dialog"));
     $("contact-support").addEventListener("click", () => openSettingsDialog("support-dialog"));
     document.querySelectorAll(".settings-dialog").forEach(dialog => dialog.addEventListener("click", event => {
