@@ -71,6 +71,13 @@
     }
     showMessage("");
   }
+  function firstName(fullName) {
+    return String(fullName || "").trim().split(/\s+/).filter(Boolean)[0] || "";
+  }
+  function renderGreeting(fullName) {
+    const name = firstName(fullName);
+    $("welcome-title").textContent = name ? "Hi " + name : "Welcome to Easy Life";
+  }
   function renderSession(session) {
     authCard.hidden = !!session;
     $("auth-welcome").hidden = !!session;
@@ -81,7 +88,7 @@
     $("profile-full-name-input").value = session?.user?.user_metadata?.full_name || "";
     $("profile-phone-input").value = session?.user?.user_metadata?.phone || "";
     $("account-profile-created").textContent = session?.user?.created_at ? "Member since " + new Date(session.user.created_at).toLocaleDateString("en-NG", { year: "numeric", month: "long" }) : "Easy Life customer";
-    $("welcome-title").textContent = session ? "Your account is ready" : "Welcome to Easy Life";
+    renderGreeting(session?.user?.user_metadata?.full_name || "");
     if (!session) {
       showPage("home");
       $("wallet-balance").textContent = "₦0.00";
@@ -127,6 +134,7 @@
     ]);
     if (!profileResult.error && profileResult.data) {
       if (profileResult.data.full_name) $("profile-full-name-input").value = profileResult.data.full_name;
+      renderGreeting(profileResult.data.full_name || session.user.user_metadata?.full_name || "");
       $("profile-phone-input").value = profileResult.data.phone || "";
     }
     const walletAccountNumber = accountResult?.data?.account_number || profileResult?.data?.phone || "";
@@ -426,11 +434,37 @@
     }));
     const openPhoneEditor = () => {
       $("phone-update-message").textContent = "";
+      $("full-name-update-message").textContent = "";
       openSettingsDialog("profile-dialog");
-      window.setTimeout(() => $("profile-phone-input").focus(), 80);
+      window.setTimeout(() => $("profile-full-name-input").focus(), 80);
     };
     $("open-profile-settings").addEventListener("click", openPhoneEditor);
     $("wallet-account-number").addEventListener("click", openPhoneEditor);
+    $("save-full-name").addEventListener("click", async () => {
+      if (!client) return;
+      const sessionResult = await client.auth.getSession();
+      const session = sessionResult.data?.session;
+      const userId = session?.user?.id;
+      const fullName = $("profile-full-name-input").value.trim().replace(/\s+/g, " ");
+      if (!userId) { $("full-name-update-message").textContent = "Please sign in again."; return; }
+      if (fullName.length < 2 || fullName.length > 80) {
+        $("full-name-update-message").textContent = "Enter your full name (2–80 characters).";
+        return;
+      }
+      const saveButton = $("save-full-name");
+      saveButton.disabled = true; saveButton.textContent = "Saving…";
+      try {
+        const { error } = await client.from("profiles").update({ full_name: fullName }).eq("id", userId);
+        if (error) throw error;
+        const { error: metadataError } = await client.auth.updateUser({ data: { full_name: fullName } });
+        if (metadataError) console.warn("Profile name saved; auth metadata sync will refresh on next sign-in.", metadataError);
+        renderGreeting(fullName);
+        $("full-name-update-message").textContent = "Your full name has been saved.";
+        toast("Your name has been updated.");
+      } catch (error) {
+        $("full-name-update-message").textContent = error?.message || "Your name could not be saved.";
+      } finally { saveButton.disabled = false; saveButton.textContent = "Save full name"; }
+    });
     $("save-phone-number").addEventListener("click", async () => {
       if (!client) return;
       const sessionResult = await client.auth.getSession();
