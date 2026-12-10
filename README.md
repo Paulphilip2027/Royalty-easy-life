@@ -1,6 +1,6 @@
-# Royalty Easy Life — GitHub upload package
+# Easy Life — GitHub upload package
 
-This is the customer-facing Progressive Web App (PWA) source package for Royalty Easy Life by Royalty Tech Limited.
+This is the customer-facing Progressive Web App (PWA) source package for Easy Life by Royalty Tech Limited.
 
 ## Included
 - Branded responsive customer interface
@@ -12,10 +12,11 @@ This is the customer-facing Progressive Web App (PWA) source package for Royalty
 ## Important status and safety notes
 This package does **not** contain a Supabase service-role key, VTUGATE API key, Airtime-to-Cash token, Paystack secret, SIM PIN, or other provider secret.
 
-Authentication is wired to the Royalty Easy Life Supabase project. The wallet balance and live purchase flows are intentionally not represented as completed: they must be connected to verified backend functions and provider catalogue mappings before live money or airtime transactions are enabled. Service tiles currently display a not-yet-enabled notice.
+Authentication is wired to the Easy Life Supabase project. The wallet balance and live purchase flows are intentionally not represented as completed: they must be connected to verified backend functions and provider catalogue mappings before live money or airtime transactions are enabled. Service tiles currently display a not-yet-enabled notice.
 
 V1 exclusions retained:
-- Education PIN is deferred to a later version.
+- Education PIN remains prepared but inactive until verified provider product mappings are available.
+- Gift Card catalogue and order-record structures are prepared; gift-card buying/selling remain inactive until VTUGATE access, rates and settlement are verified.
 - VoIP/internet voice calling is deferred; call-credit/voice bundles remain in scope.
 
 ## Run locally
