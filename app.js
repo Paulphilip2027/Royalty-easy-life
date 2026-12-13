@@ -129,7 +129,7 @@
         .select("id,reference,transaction_type,amount_kobo,currency,status,description,created_at")
         .eq("user_id", session.user.id)
         .order("created_at", { ascending: false }).limit(10),
-      client.from("profiles").select("full_name,phone").eq("id", session.user.id).maybeSingle(),
+      client.from("profiles").select("full_name,phone,customer_id").eq("id", session.user.id).maybeSingle(),
       client.from("wallet_accounts").select("account_number").eq("user_id", session.user.id).eq("currency", "NGN").maybeSingle()
     ]);
     if (!profileResult.error && profileResult.data) {
@@ -137,8 +137,8 @@
       renderGreeting(profileResult.data.full_name || session.user.user_metadata?.full_name || "");
       $("profile-phone-input").value = profileResult.data.phone || "";
     }
-    const walletAccountNumber = accountResult?.data?.account_number || profileResult?.data?.phone || "";
-    $("wallet-account-number-text").textContent = walletAccountNumber ? "Wallet account number: " + walletAccountNumber : "Tap to set your wallet account number";
+    const customerId = profileResult?.data?.customer_id || "";
+    $("wallet-account-number-text").textContent = customerId ? "Customer ID: " + customerId : "Customer ID is being assigned…";
     if (walletResult.error) {
       $("wallet-balance").textContent = "Unavailable";
       $("wallet-status").textContent = "Wallet temporarily unavailable. Please try again.";
@@ -439,7 +439,6 @@
       window.setTimeout(() => $("profile-full-name-input").focus(), 80);
     };
     $("open-profile-settings").addEventListener("click", openPhoneEditor);
-    $("wallet-account-number").addEventListener("click", openPhoneEditor);
     $("save-full-name").addEventListener("click", async () => {
       if (!client) return;
       const sessionResult = await client.auth.getSession();
