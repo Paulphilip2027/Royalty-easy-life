@@ -115,7 +115,13 @@
 
       <section class="app-page" id="account-page" data-page="account" hidden>
         <div class="page-heading"><p class="eyebrow">YOUR ACCOUNT CENTRE</p><h1>Account</h1><p>Manage your profile, wallet and app preferences.</p></div>
-        <section class="wallet-card"><div><span class="eyebrow light">AVAILABLE WALLET BALANCE</span><h2 id="wallet-balance">₦0.00</h2><p id="wallet-status">Loading your secure wallet…</p><button class="wallet-account-number wallet-account-number-button" id="wallet-account-number" type="button" aria-label="Set or edit your wallet account phone number"><span id="wallet-account-number-text">Wallet account number: Loading…</span><span class="wallet-account-edit" aria-hidden="true">Edit&nbsp;›</span></button></div><span class="wallet-symbol">₦</span></section>
+        <section class="wallet-card"><div><span class="eyebrow light">AVAILABLE WALLET BALANCE</span><h2 id="wallet-balance">₦0.00</h2><p id="wallet-status">Loading your secure wallet…</p><button class="wallet-account-number wallet-account-number-button" id="wallet-account-number" type="button" aria-label="Set or edit your wallet account phone number"><span id="wallet-account-number-text">Wallet account number: Loading…</span><span class="wallet-account-edit" aria-hidden="true">Edit&nbsp;›</span></button>
+          <div class="wallet-fund-controls">
+            <label for="wallet-fund-amount">Amount to add (₦)</label>
+            <input id="wallet-fund-amount" type="number" inputmode="decimal" min="1" max="5000000" step="1" placeholder="Enter amount (e.g. 1000)" aria-label="Amount in naira to add to wallet">
+            <button class="primary-button" id="fund-wallet-button" type="button">Fund Wallet</button>
+            <small>Payments are securely processed by Paystack. Your wallet is credited after payment is verified.</small>
+          </div></div><span class="wallet-symbol">₦</span></section>
         <section class="account-profile-card">
           <div class="profile-avatar" aria-hidden="true">♙</div><div class="profile-copy"><strong id="account-profile-email">Your account</strong><small id="account-profile-created">Easy Life customer</small></div>
           <span class="verified-pill">SIGNED IN</span>
