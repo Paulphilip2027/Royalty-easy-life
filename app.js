@@ -502,6 +502,48 @@
       if (data?.session) { await loadDashboard(data.session); toast("Wallet information refreshed."); }
       else toast("Please sign in again to refresh your wallet.");
     });
+    const fundButton = $("fund-wallet-button");
+    if (fundButton) fundButton.addEventListener("click", async () => {
+      if (!client) return toast("Secure payment connection is unavailable. Please refresh.");
+      const amountInput = $("wallet-fund-amount");
+      const amountNaira = Number(amountInput?.value);
+      if (!Number.isFinite(amountNaira) || amountNaira < 1 || amountNaira > 5000000) {
+        if (amountInput) { amountInput.setCustomValidity("Enter an amount from ₦1 to ₦5,000,000."); amountInput.reportValidity(); }
+        return;
+      }
+      amountInput?.setCustomValidity("");
+      const { data: sessionData, error: sessionError } = await client.auth.getSession();
+      const session = sessionData?.session;
+      if (sessionError || !session?.access_token) return toast("Your session has expired. Please sign in again.");
+      fundButton.disabled = true;
+      fundButton.textContent = "Connecting to Paystack…";
+      try {
+        const { data, error } = await client.functions.invoke("paystack-initialize", {
+          body: { amount_kobo: Math.round(amountNaira * 100), callback_url: window.location.href.split("#")[0] }
+        });
+        if (error || !data?.success || !data?.authorization_url) {
+          throw new Error(data?.error || error?.message || "Payment could not be started.");
+        }
+        window.location.assign(data.authorization_url);
+      } catch (error) {
+        toast(error?.message || "Unable to start wallet funding.");
+        fundButton.disabled = false;
+        fundButton.textContent = "Fund Wallet";
+      }
+    });
+    const paymentReference = new URLSearchParams(window.location.search).get("reference");
+    if (paymentReference) {
+      toast("Payment returned. Confirming your wallet credit…");
+      window.history.replaceState({}, document.title, window.location.pathname + window.location.hash);
+      const { data: returnedSession } = await client?.auth.getSession?.() || { data: {} };
+      if (returnedSession?.session) {
+        for (let attempt = 0; attempt < 8; attempt++) {
+          await loadDashboard(returnedSession.session);
+          await new Promise(resolve => window.setTimeout(resolve, 2500));
+        }
+        toast("Wallet refreshed. Check your balance and transaction history.");
+      }
+    }
     $("password-update-form").addEventListener("submit", async event => {
       event.preventDefault();
       if (!client) { $("password-update-message").textContent = "Password update is temporarily unavailable. Please try again shortly."; return; }
