@@ -59,6 +59,7 @@
           <div class="history-heading"><div><p class="eyebrow">PLATFORM MONITORING</p><h2>Administrator overview</h2></div><span class="history-note">Private</span></div>
         <p class="admin-status" id="admin-status">Checking administrator access…</p>
         <div class="provider-check-row" id="admin-provider"><button class="outline-button" id="vtugate-check" type="button">Check VTUGATE connection</button><p class="provider-check-result" id="vtugate-check-result" role="status" aria-live="polite">Provider status not checked yet.</p></div>
+        <div class="provider-check-row" id="dataresell-provider"><button class="outline-button" id="dataresell-check" type="button">Test DataResell Sandbox</button><p class="provider-check-result" id="dataresell-check-result" role="status" aria-live="polite">Sandbox connection has not been tested yet. This check does not make a purchase or payout.</p></div>
         <div class="admin-metrics" id="admin-metrics"></div>
         <section class="customer-management" id="admin-customers-section" aria-label="Customer management"><div class="customer-management-heading"><div><p class="eyebrow">CUSTOMER ACCOUNTS</p><h2>Customer Management</h2><p>Registered accounts, wallet balances and transaction activity.</p></div><span id="customer-record-count">Loading…</span></div><div id="admin-customers" class="customer-list"><p class="empty-state">Loading customer records…</p></div></section>
         <section class="finance-dashboard" id="admin-finance" aria-label="Finance and performance dashboard">
@@ -180,7 +181,7 @@
   <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="config.js"></script>
-  <script src="app.js?v=easy-life-paystack-wallet-20261213"></script>
+  <script src="app.js?v=easy-life-dataresell-sandbox-20261217"></script>
   <script src="admin-finance.js?v=easy-life-paystack-wallet-20261213"></script>
 </body>
 </html>
