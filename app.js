@@ -204,6 +204,30 @@
       const nav = $("bottom-nav"); if (nav) nav.hidden = true;
       window.scrollTo({ top: 0, behavior: "auto" });
     });
+  async function checkDataResellSandbox() {
+    const button = $("dataresell-check");
+    const resultNode = $("dataresell-check-result");
+    if (!button || !resultNode || !client) return;
+    button.disabled = true;
+    button.textContent = "Testing Sandbox…";
+    resultNode.textContent = "Checking DataResell authentication and Sandbox wallet balance. No purchase or payout will be made.";
+    try {
+      const { data, error } = await client.functions.invoke("dataresell-sandbox-check", { body: {} });
+      if (error || !data?.success) {
+        const detail = data?.error || error?.message || "Sandbox connection check failed.";
+        throw new Error(detail);
+      }
+      const balance = data.wallet_balance;
+      const balanceText = balance === undefined ? "" : " · Wallet response: " + JSON.stringify(balance).slice(0, 350);
+      resultNode.textContent = "Sandbox API connected successfully" + balanceText + " · No purchase or payout was initiated.";
+    } catch (error) {
+      resultNode.textContent = error?.message || "Unable to verify DataResell Sandbox connection.";
+    } finally {
+      button.disabled = false;
+      button.textContent = "Test DataResell Sandbox";
+    }
+  }
+
   async function loadAdminDashboard() {
     const panel = $("admin-panel");
     if (!panel || !client) return;
@@ -218,6 +242,8 @@
       adminSignOut.dataset.bound = "true";
     }
     if (providerButton && !providerButton.dataset.bound) { providerButton.addEventListener("click", checkProviderStatus); providerButton.dataset.bound = "true"; }
+    const dataresellButton = $("dataresell-check");
+    if (dataresellButton && !dataresellButton.dataset.bound) { dataresellButton.addEventListener("click", checkDataResellSandbox); dataresellButton.dataset.bound = "true"; }
     const { data, error } = await client.functions.invoke("admin-overview", { body: { limit: 25 } });
     if (error || !data?.success) {
       const statusCode = error?.context?.status;
